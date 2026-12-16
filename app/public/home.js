@@ -71,11 +71,11 @@
    const fraction=(v)=>v?.endsWith('%')?parseFloat(v)/100:.5;
    const offsetX=(area.width-imageWidth)*fraction(objectPosition[0]);
    const offsetY=(area.height-imageHeight)*fraction(objectPosition[1]);
-   const heading=copy.getBoundingClientRect();
+   const textAreas=[...copy.querySelectorAll('.home-hero-service,[data-copy-first],[data-copy-accent],.home-hero-description')].map(el=>el.getBoundingClientRect());
    spots.forEach(b=>{
      const x=offsetX+imageWidth*Number(b.dataset.spotX)/100,y=offsetY+imageHeight*Number(b.dataset.spotY)/100;
      b.style.left=x+'px';b.style.top=y+'px';
-     const overlaps=x+area.left>=heading.left-10&&x+area.left<=heading.right+10&&y+area.top>=heading.top-10&&y+area.top<=heading.bottom+10;
+     const overlaps=textAreas.some(r=>x+area.left>=r.left-8&&x+area.left<=r.right+8&&y+area.top>=r.top-8&&y+area.top<=r.bottom+8);
      b.hidden=x<18||x>area.width-18||y<18||y>area.height-18||overlaps;
      if(b.hidden&&activeSpot===b)closeSpot();
    });
@@ -100,6 +100,7 @@
  window.addEventListener('resize',positionSpots);
  if(typeof ResizeObserver==='function')new ResizeObserver(positionSpots).observe(hero);
  positionSpots();
+ document.fonts?.ready.then(positionSpots);
  async function select(next){
    if(!Number.isInteger(next))return;
    next=(next+frames.length)%frames.length;
