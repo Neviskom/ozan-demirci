@@ -9,9 +9,14 @@
  const spots=[...hero.querySelectorAll('[data-home-spot]')], info=hero.querySelector('#home-spot-info');
  let index=0, request=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- // Anchor each expandable card to its actual photographed subject. A touch or
- // keyboard click pins it; pointer hover works without an extra click.
- let activeSpot=null,pinned=false,leaveTimer=0;
+ // Equipment discovery starts on hover and remains active for the five
+ // real markers. Manual focus or the pause button stops timed changes.
+ let activeSpot=null,playing=false,advanceTimer=0,infoHover=false,infoFocus=false;
+ let flightAnimation,cardAnimation;
+ const flight=hero.querySelector('.home-spot-flight');
+ const track=info.querySelector('.home-spot-progress');
+ const toggle=info.querySelector('[data-spot-toggle]');
+ const spotPosition=info.querySelector('[data-spot-position]');
  const spotContent={
    category:info.querySelector('[data-spot-category-output]'),
    title:info.querySelector('[data-spot-title-output]'),
@@ -20,19 +25,45 @@
    link:info.querySelector('[data-spot-link]'),
    icons:[...info.querySelectorAll('[data-spot-icon]')]
  };
- function cancelLeave(){clearTimeout(leaveTimer)}
- function closeSpot(){
-   cancelLeave();info.hidden=true;activeSpot=null;pinned=false;
-   spots.forEach(b=>b.setAttribute('aria-expanded','false'))
+ const tour=hero.querySelector('#home-inline-tour'),tourOpen=hero.querySelector('[data-open-home-tour]'),tourClose=hero.querySelector('[data-close-home-tour]');
+ const galleryParts=[...hero.querySelectorAll('.home-hero-media,.home-hero-shade,.home-viewfinder,.home-hero-inner,.home-hotspots,.home-tour-button')];
+ const scriptURL=new URL('tour.js',document.currentScript.src);
+ let tourActive=false,tourBooted=false;
+ const visibleSpots=()=>spots.filter(b=>!b.hidden);
+ function stopAdvance(){
+   clearTimeout(advanceTimer);advanceTimer=0;track.classList.remove('is-running');
  }
- function scheduleClose(){
-   cancelLeave();if(!pinned)leaveTimer=setTimeout(()=>{if(!info.matches(':hover')&&!info.contains(document.activeElement))closeSpot()},240)
+ function setPlaying(value){
+   playing=value;
+   toggle.textContent=playing?'Ⅱ':'▶';
+   toggle.setAttribute('aria-label',playing?'Otomatik geçişi duraklat':'Otomatik geçişi başlat');
+   toggle.setAttribute('aria-pressed',String(playing));
+   if(!value)stopAdvance();
+ }
+ function closeSpot(){
+   stopAdvance();setPlaying(false);info.hidden=true;activeSpot=null;infoHover=false;infoFocus=false;
+   flightAnimation?.cancel();cardAnimation?.cancel();
+   spots.forEach(b=>b.setAttribute('aria-expanded','false'));
+ }
+ function startAdvance(){
+   stopAdvance();
+   if(!playing||!activeSpot||info.hidden||infoHover||infoFocus||document.hidden||tourActive||index!==0)return;
+   const list=visibleSpots();
+   if(list.length<2)return;
+   // Restart the three-second countdown whenever a card is read or resumed.
+   void track.offsetWidth;track.classList.add('is-running');
+   advanceTimer=setTimeout(()=>{
+     const current=visibleSpots();
+     if(current.length<2||!activeSpot)return;
+     const next=current[(current.indexOf(activeSpot)+1)%current.length];
+     openSpot(next,true);
+   },3000);
  }
  function positionInfo(){
    if(!activeSpot||info.hidden)return;
    const area=hero.getBoundingClientRect(),dot=activeSpot.getBoundingClientRect();
    const x=dot.left+dot.width/2-area.left,y=dot.top+dot.height/2-area.top;
-   const w=info.offsetWidth,h=info.offsetHeight,margin=12,gap=22;
+   const w=info.offsetWidth,h=info.offsetHeight,margin=12,gap=24;
    const clamp=(v,min,max)=>Math.max(min,Math.min(v,Math.max(min,max)));
    let side,left,top;
    if(x+gap+w<=area.width-margin){side='right';left=x+gap;top=clamp(y-h/2,margin,area.height-h-margin)}
@@ -46,9 +77,18 @@
    info.style.setProperty('--tip-y',clamp(y-top,15,h-15)+'px');
    info.style.setProperty('--tip-x',clamp(x-left,15,w-15)+'px');
  }
- function openSpot(b,pin=false){
-   if(index!==0||b.hidden)return;
-   cancelLeave();activeSpot=b;pinned=pin;
+ function animateFlight(from,to){
+   if(!from||from===to||reduce.matches||!flight.animate)return;
+   const area=hero.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+   const ax=a.left+a.width/2-area.left,ay=a.top+a.height/2-area.top,bx=b.left+b.width/2-area.left,by=b.top+b.height/2-area.top;
+   const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI,length=Math.hypot(bx-ax,by-ay);
+   flightAnimation?.cancel();flight.style.left=ax+'px';flight.style.top=ay+'px';flight.style.width=length+'px';flight.style.transform='rotate('+angle+'deg)';
+   flightAnimation=flight.animate([{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 30% 0 0)',offset:.55},{opacity:.8,clipPath:'inset(0 0 0 55%)',offset:.8},{opacity:0,clipPath:'inset(0 0 0 100%)'}],{duration:620,easing:'cubic-bezier(.3,.8,.25,1)'});
+   to.querySelector('.home-hotspot-dot')?.animate([{boxShadow:'0 0 0 0 #78d8ffdd'},{boxShadow:'0 0 0 15px #78d8ff00'}],{duration:680,easing:'ease-out'});
+ }
+ function openSpot(b,auto=false){
+   if(index!==0||b.hidden||tourActive)return;
+   const previous=activeSpot;stopAdvance();activeSpot=b;setPlaying(auto);
    const d=b.dataset;
    spotContent.title.textContent=d.spotTitle;
    spotContent.category.textContent=d.spotCategory;
@@ -58,11 +98,49 @@
    spotContent.icons.forEach(icon=>{icon.hidden=icon.dataset.spotIcon!==d.spotTone});
    info.dataset.tone=d.spotTone;
    spots.forEach(other=>other.setAttribute('aria-expanded',String(other===b)));
+   spotPosition.textContent=(visibleSpots().indexOf(b)+1)+' / '+visibleSpots().length;
    info.hidden=false;positionInfo();
+   if(previous!==b&&!reduce.matches){
+     animateFlight(previous,b);cardAnimation?.cancel();
+     cardAnimation=info.animate?.([{opacity:.15,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,delay:previous?125:0,easing:'ease-out'});
+   }
+   startAdvance();
  }
+ function closeTour(restoreFocus=true){
+   if(!tourActive)return;
+   tourActive=false;tour.hidden=true;delete hero.dataset.tourMode;
+   galleryParts.forEach(el=>{el.inert=false});
+   tourOpen.setAttribute('aria-expanded','false');
+   if(restoreFocus)tourOpen.focus({preventScroll:true});
+   status.textContent=thumbs[index].dataset.homeLabel;
+   positionSpots();
+ }
+ function openTour(){
+   if(tourActive)return;
+   ++request;closeSpot();tourActive=true;hero.dataset.tourMode='active';
+   galleryParts.forEach(el=>{el.inert=true});tour.hidden=false;
+   tourOpen.setAttribute('aria-expanded','true');tourClose.focus({preventScroll:true});
+   status.textContent='360° stüdyo turu';
+   if(!tourBooted){
+     tourBooted=true;const script=document.createElement('script');script.src=scriptURL.href;
+     script.addEventListener('error',()=>{
+       tourBooted=false;hero.querySelector('#tour-loading').textContent='Panorama yüklenemedi.';
+       hero.querySelector('[data-tour-fallback]').hidden=false;script.remove();
+     });
+     document.head.append(script);
+   }
+ }
+ tourOpen.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openTour()});
+ tourClose.addEventListener('click',async()=>{
+   const viewer=hero.querySelector('#tour-viewer');
+   if(document.fullscreenElement===viewer)await document.exitFullscreen().catch(()=>{});
+   if(viewer.classList.contains('tour-maximized'))hero.querySelector('#tour-fullscreen').click();
+   closeTour();
+ });
  // The mobile crop shows only a portion of the panorama. Hide a point only
  // if its real image position is outside that crop or overlaps the headline.
  function positionSpots(){
+   if(tourActive)return;
    const frame=frames[0],area=hero.getBoundingClientRect();
    if(!frame.naturalWidth||!frame.naturalHeight)return;
    const scale=Math.max(area.width/frame.naturalWidth,area.height/frame.naturalHeight);
@@ -82,20 +160,26 @@
    positionInfo();
  }
  spots.forEach(b=>{
-   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(activeSpot!==b)openSpot(b);else cancelLeave()}});
-   b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scheduleClose()});
+   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openSpot(b,true)});
    b.addEventListener('click',e=>{
-     if(pinned&&activeSpot===b){closeSpot();return}
-     openSpot(b,true);if(e.detail===0)spotContent.link.focus({preventScroll:true})
+     if(activeSpot===b&&!playing){closeSpot();return}
+     openSpot(b,false);if(e.detail===0)spotContent.link.focus({preventScroll:true})
    });
  });
- info.addEventListener('pointerenter',cancelLeave);
- info.addEventListener('pointerleave',scheduleClose);
- info.addEventListener('focusin',cancelLeave);
- info.addEventListener('focusout',scheduleClose);
- info.querySelector('[data-close-spot]').addEventListener('click',()=>{const active=activeSpot;closeSpot();active?.focus({preventScroll:true})});
- hero.addEventListener('keydown',e=>{if(e.key==='Escape'&&!info.hidden){const active=activeSpot;closeSpot();active?.focus({preventScroll:true})}});
+ info.addEventListener('pointerenter',()=>{infoHover=true;stopAdvance()});
+ info.addEventListener('pointerleave',()=>{infoHover=false;startAdvance()});
+ info.addEventListener('focusin',()=>{infoFocus=true;stopAdvance()});
+ info.addEventListener('focusout',e=>{if(!info.contains(e.relatedTarget)){infoFocus=false;startAdvance()}});
+ toggle.addEventListener('click',()=>{setPlaying(!playing);startAdvance()});
+ info.querySelector('[data-close-spot]').addEventListener('click',()=>{const current=activeSpot;closeSpot();current?.focus({preventScroll:true})});
+ hero.addEventListener('keydown',e=>{
+   if(e.key!=='Escape')return;
+   if(tourActive&&!document.fullscreenElement&&!hero.querySelector('#tour-viewer').classList.contains('tour-maximized')){closeTour();return}
+   if(!info.hidden){const current=activeSpot;closeSpot();current?.focus({preventScroll:true})}
+ });
  document.addEventListener('pointerdown',e=>{if(!info.hidden&&!info.contains(e.target)&&!spots.some(b=>b.contains(e.target)))closeSpot()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAdvance();else startAdvance()});
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)closeSpot()},{threshold:0.05}).observe(hero);
  frames[0].addEventListener('load',positionSpots);
  window.addEventListener('resize',positionSpots);
  if(typeof ResizeObserver==='function')new ResizeObserver(positionSpots).observe(hero);
@@ -103,6 +187,7 @@
  document.fonts?.ready.then(positionSpots);
  async function select(next){
    if(!Number.isInteger(next))return;
+   if(tourActive)closeTour(false);
    next=(next+frames.length)%frames.length;
    const token=++request, frame=frames[next];try{await frame.decode?.()}catch{return}
    if(token!==request)return;

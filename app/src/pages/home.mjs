@@ -24,7 +24,7 @@ const views=[
 {file:'studio-lounge',thumb:'studio-lounge-thumb',name:'Dinlenme alanı',service:'Dinlenme Alanı',first:'Yeni fikirlere',accent:'yer aç',description:'Çekim aralarında ekibinle rahatça soluklan',icon:'layers',alt:'Koltuk ve aydınlatmalı raflarla dinlenme alanı'}
 ];
 const spots=[
-{x:26.1,y:46.0,category:'Görüntü',name:'Ana çekim kamerası',copy:'YouTube videoları, sunumlar ve konuklu çekimler için ana kamera kadrajını planla.',url:'/ekipmanlar/#ekipman-camera',action:'Kamera seçenekleri',tone:'camera',icon:'camera'},
+{x:29.15,y:46.0,category:'Görüntü',name:'Ana çekim kamerası',copy:'YouTube videoları, sunumlar ve konuklu çekimler için ana kamera kadrajını planla.',url:'/ekipmanlar/#ekipman-camera',action:'Kamera seçenekleri',tone:'camera',icon:'camera'},
 {x:50.1,y:12.0,category:'Aydınlatma',name:'Sinematik stüdyo ışığı',copy:'Softbox ve LED ışıklarla dengeli bir aydınlatma, yumuşak gölgeler ve doğal ten tonları hedefle.',url:'/ekipmanlar/#ekipman-lighting',action:'Işık sistemlerini incele',tone:'light',icon:'sun'},
 {x:73.0,y:40.7,category:'Çok kameralı çekim',name:'İkinci kamera açısı',copy:'Sunucu ve konuk kadrajlarını ayrı ayrı planla, çekimine farklı bakış açıları kat.',url:'/ekipmanlar/#ekipman-camera',action:'Çekim ekipmanları',tone:'angle',icon:'video'},
 {x:64.5,y:72.7,category:'Ses kaydı',name:'Podcast mikrofonu',copy:'Söyleşiler, podcast ve konuşma odaklı videolar için net, kontrollü ses kaydı oluştur.',url:'/ekipmanlar/#ekipman-audio',action:'Ses ekipmanlarını incele',tone:'audio',icon:'mic'},
@@ -64,16 +64,40 @@ const body=`
     <h1 data-copy-headline><span data-copy-first>${views[0].first}</span> <span class="home-hero-accent" data-copy-accent>${views[0].accent}</span></h1>
     <p class="home-hero-description" data-copy-description>${views[0].description}</p>
   </div>
-  <div class="home-hotspots" aria-label="Stüdyo ekipmanı keşif noktaları">
+  <div class="home-hotspots" aria-label="Stüdyo ekipmanı keşif noktaları"><div class="home-spot-flight" aria-hidden="true"></div>
     ${spots.map((s,i)=>`<button class="home-hotspot" type="button" data-home-spot="${i}" aria-label="${s.name}" aria-expanded="false" aria-controls="home-spot-info" data-spot-title="${s.name}" data-spot-category="${s.category}" data-spot-copy="${s.copy}" data-spot-url="${s.url}" data-spot-action="${s.action}" data-spot-tone="${s.tone}" data-spot-x="${s.x}" data-spot-y="${s.y}" style="--x:${s.x}%;--y:${s.y}%"><span class="home-hotspot-dot" aria-hidden="true"></span></button>`).join('')}
     <div class="home-spot-info" id="home-spot-info" role="region" aria-label="Çekim alanı bilgisi" hidden>
       <button class="home-spot-close" type="button" data-close-spot aria-label="Bilgiyi kapat">×</button>
       <div class="home-spot-meta"><span class="home-spot-glyph" aria-hidden="true">${spots.map(s=>`<span data-spot-icon="${s.tone}" hidden>${icon(s.icon)}</span>`).join('')}</span><span data-spot-category-output></span></div>
       <strong data-spot-title-output></strong><p data-spot-copy-output></p>
       <a data-spot-link href="/ekipmanlar/"><span data-spot-action-output></span><span aria-hidden="true">→</span></a>
+      <div class="home-spot-playback"><span data-spot-position class="home-spot-position"></span><div class="home-spot-progress" aria-hidden="true"><span></span></div><button type="button" class="home-spot-toggle" data-spot-toggle aria-label="Otomatik geçişi duraklat" aria-pressed="true">Ⅱ</button></div>
     </div>
   </div>
-  <a class="home-tour-button" href="/studyo-turu/"><span class="home-tour-orbit" aria-hidden="true">360°</span> Stüdyo turu <span aria-hidden="true">→</span></a>
+  <a class="home-tour-button" href="/studyo-turu/" aria-controls="home-inline-tour" aria-expanded="false" data-open-home-tour><span class="home-tour-orbit" aria-hidden="true">360°</span> Stüdyo turu <span aria-hidden="true">→</span></a>
+  <div class="home-inline-tour" id="home-inline-tour" hidden>
+    <div id="tour-viewer" class="tour-viewer" data-image="/assets/tour-studio.webp">
+      <img class="tour-poster" id="tour-poster" src="/assets/tour-preview.webp" alt="Panoramik stüdyo tasarım konsepti" width="1200" height="675" loading="lazy">
+      <canvas class="tour-canvas" id="tour-canvas" tabindex="0" aria-label="360 derece stüdyo turu. Yön değiştirmek için ok tuşları, yakınlaşmak için artı ve eksi." hidden></canvas>
+      <div class="tour-vignette" aria-hidden="true"></div>
+      <div class="tour-scene-tag"><span class="tour-scene-indicator" aria-hidden="true">◎</span><div><strong>360° Stüdyo turu</strong><small>Konsept mekân</small></div></div>
+      <button type="button" class="home-tour-exit" data-close-home-tour><span aria-hidden="true">←</span> Manşete dön</button>
+      <div id="tour-loading" class="tour-loading" role="status">Panorama hazırlanıyor…</div>
+      <div class="tour-compass" id="tour-compass" hidden><div class="tour-compass-ring"><span>0°</span><span class="tour-compass-needle" id="tour-needle">↑</span></div><output id="tour-heading" aria-label="Bakış yönü">000°</output></div>
+      <p class="tour-hint" id="tour-hint" hidden>↔ Sürükle ve etrafına bak</p>
+      <div class="tour-controls" id="tour-controls" hidden role="group" aria-label="Panorama kontrolleri">
+        <button type="button" id="tour-left" aria-label="Sola dön" title="Sola dön">‹</button>
+        <button type="button" id="tour-right" aria-label="Sağa dön" title="Sağa dön">›</button>
+        <button type="button" id="tour-minus" aria-label="Uzaklaş" title="Uzaklaş">−</button>
+        <button type="button" id="tour-plus" aria-label="Yakınlaş" title="Yakınlaş">+</button>
+        <button type="button" id="tour-reset" aria-label="Başlangıç açısına dön" title="Başlangıç açısına dön">↺</button>
+        <button type="button" id="tour-fullscreen" aria-label="Tam ekran" title="Tam ekran">⛶</button>
+      </div>
+      <div class="tour-presets home-tour-presets" id="tour-presets" hidden><button data-tour-yaw="0" aria-pressed="true" type="button">Başlangıç</button><button data-tour-yaw="90" aria-pressed="false" type="button">Sağ açı</button><button data-tour-yaw="180" aria-pressed="false" type="button">Arka açı</button><button data-tour-yaw="270" aria-pressed="false" type="button">Sol açı</button></div>
+      <p class="tour-visually-hidden" id="tour-status" role="status" aria-live="polite"></p>
+      <a class="home-tour-fallback" data-tour-fallback href="/studyo-turu/" hidden>Tur sayfasında dene →</a>
+    </div>
+  </div>
   <p class="home-visually-hidden" data-home-view-label aria-live="polite">YouTube stüdyosu</p>
 </section>
 <section class="home-thumb-area" aria-label="Stüdyo fotoğrafları">
@@ -112,4 +136,4 @@ const body=`
  <div class="home-faq"><h2>Sıkça <em>Sorulan</em> Sorular</h2><div class="home-faq-list">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>
 </section>
 </div>`;
-export default {path:'/',title:'Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal',description:'Kartal’da kiralık YouTube, podcast ve Green Screen stüdyosu. Çekim alanlarını keşfet, ekipman ve paketini seç, rezervasyon talebini oluştur.',image:'/assets/reference-hero.webp',body,styles:['/home.css'],scripts:['/home.js']};
+export default {path:'/',title:'Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal',description:'Kartal’da kiralık YouTube, podcast ve Green Screen stüdyosu. Çekim alanlarını keşfet, ekipman ve paketini seç, rezervasyon talebini oluştur.',image:'/assets/reference-hero.webp',body,styles:['/tour.css','/home.css'],scripts:['/home.js']};

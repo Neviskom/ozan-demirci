@@ -277,3 +277,61 @@
  .home-tour-button{bottom:24px;font-size:12px;min-height:38px}
  .home-viewfinder{inset:12px}
 }
+
+/* A timed equipment walkthrough. The light travels along the actual line
+   between two photographed objects; it is decorative and never intercepts input. */
+.home-spot-flight{
+ position:absolute;z-index:1;pointer-events:none;height:5px;opacity:0;
+ transform-origin:0 50%;margin-top:-2.5px;border-radius:50%;
+ background:linear-gradient(90deg,#54c8ff00,#5dc9ff88 25%,#e9fbff 60%,#68d9ff 82%,#8bdbff00);
+ box-shadow:0 0 8px #75d7ff,0 0 21px #17a5ff,0 0 34px #137fff35;
+}
+.home-hotspot{z-index:2}
+.home-spot-info{z-index:5}
+.home-hotspot[aria-expanded=true] .home-hotspot-dot{background:var(--spot-accent,#76cbff);box-shadow:0 0 0 5px #ffffff43,0 0 22px var(--spot-accent,#76cbff)}
+.home-spot-playback{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:9px;border-top:1px solid #bcdeff25}
+.home-spot-position{color:#bdd6e9;font-size:10px;line-height:1;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-spot-progress{height:3px;flex:1;background:#c2e4ff29;border-radius:999px;overflow:hidden}
+.home-spot-progress>span{display:block;width:0;height:100%;border-radius:999px;background:var(--spot-accent,#79cfff)}
+.home-spot-progress.is-running>span{animation:spot-progress 3s linear forwards}
+@keyframes spot-progress{from{width:0}to{width:100%}}
+.home-spot-info .home-spot-toggle{display:grid;place-items:center;position:static;width:30px;height:26px;border:1px solid #b9deff3d;border-radius:6px;background:#b9deff0d;color:#f0f8ff;cursor:pointer;font-size:13px;font-weight:800;padding:0;line-height:1}
+.home-spot-info .home-spot-toggle:hover{background:#ffffff24}
+.home-spot-toggle:focus-visible{outline:2px solid #9fe5ff;outline-offset:2px}
+
+/* The real panoramic renderer replaces the photographic hero in-place.
+   The gallery keeps its original layout, and the inline close action restores it. */
+.home-hero[data-tour-mode="active"] :is(.home-hero-media,.home-hero-shade,.home-viewfinder,.home-hero-inner,.home-hotspots,.home-tour-button){visibility:hidden!important;pointer-events:none!important}
+.home-inline-tour{position:absolute;z-index:10;inset:0;background:#10273b;overflow:visible}
+.home-inline-tour:not([hidden]){animation:home-tour-in .43s cubic-bezier(.2,.7,.25,1)}
+@keyframes home-tour-in{0%{opacity:.25;clip-path:inset(2% 3% 2% 3% round 20px)}100%{opacity:1;clip-path:inset(0)}}
+.home-inline-tour .tour-viewer{height:100%;width:100%;border-radius:0}
+.home-inline-tour .tour-viewer:fullscreen,.home-inline-tour .tour-viewer.tour-maximized{height:100dvh;width:100vw}
+.home-inline-tour .tour-scene-tag{top:clamp(13px,1.6vw,23px);left:clamp(13px,1.6vw,23px)}
+.home-inline-tour .home-tour-exit{position:absolute;z-index:7;top:clamp(13px,1.6vw,23px);right:clamp(13px,1.6vw,23px);display:inline-flex;align-items:center;gap:9px;background:#0a1e32ed;color:white;border:1px solid #c1e7ff91;padding:10px 14px;border-radius:9px;box-shadow:0 4px 16px #0005;font-size:13px;font-weight:750;cursor:pointer;line-height:1.25}
+.home-inline-tour .home-tour-exit:hover{background:#12456d}
+.home-inline-tour .home-tour-exit span{font-size:19px;line-height:1}
+.home-inline-tour .tour-compass{top:75px;right:clamp(16px,1.8vw,26px)}
+.home-inline-tour .tour-controls{bottom:clamp(13px,1.5vw,22px);border-color:#d8efff7a}
+.home-inline-tour .tour-hint{bottom:clamp(68px,5.65vw,87px);background:#09213b8c;padding:5px 9px;border-radius:6px}
+.home-inline-tour .home-tour-presets{position:absolute;right:clamp(14px,1.5vw,22px);bottom:clamp(14px,1.5vw,22px);z-index:4;gap:5px;justify-content:center}
+.home-inline-tour .home-tour-presets button{background:#10283eea;color:#e9f5ff;border-color:#c1ddf063;padding:7px 9px;font-size:11px}
+.home-inline-tour .home-tour-presets button[aria-pressed=true],.home-inline-tour .home-tour-presets button:hover{background:#097ee7;color:#fff;border-color:#8acbff}
+.home-tour-fallback{position:absolute;z-index:5;left:50%;bottom:15px;transform:translateX(-50%);padding:8px 12px;color:white;background:#102b42;border-radius:8px;text-decoration:underline}
+@media(max-width:1050px){
+ .home-inline-tour .home-tour-presets{left:50%;right:auto;bottom:66px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px)}
+ .home-inline-tour .tour-hint{bottom:105px}
+}
+@media(max-width:760px){
+ .home-inline-tour .tour-scene-tag{padding:7px 10px}
+ .home-inline-tour .tour-scene-tag strong{font-size:12px}
+ .home-inline-tour .home-tour-exit{padding:8px 10px;font-size:12px}
+ .home-inline-tour .tour-compass{top:64px}
+ .home-inline-tour .home-tour-presets{bottom:66px;gap:4px}
+ .home-inline-tour .home-tour-presets button{font-size:10px;padding:6px 7px}
+ .home-inline-tour .tour-hint{font-size:11px;bottom:103px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-inline-tour:not([hidden]),.home-spot-progress.is-running>span{animation:none}
+ .home-spot-progress.is-running>span{width:100%;opacity:.55}
+}
