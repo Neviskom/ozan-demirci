@@ -146,10 +146,15 @@
       selectPackage(button.dataset.choosePackage);
       $('#teklif')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     }));
-    $$('[data-addon-qty]').forEach(input=>input.addEventListener('change',()=>{
-      const a=catalog.addons.find(x=>x.id===input.dataset.addonQty);
-      state.qty[a.id]=normalizeQty(input.value,cap(a));render();
-    }));
+    $$('[data-addon-qty]').forEach(input=>{
+      const apply=()=>{
+        const a=catalog.addons.find(x=>x.id===input.dataset.addonQty);
+        state.qty[a.id]=normalizeQty(input.value,cap(a));render();
+      };
+      input.addEventListener('change',apply);
+      // Yazarken de toplamı güncelle; alan boşken kullanıcının yazmasını bölme.
+      input.addEventListener('input',()=>{ if(input.value.trim()!=='') apply(); });
+    });
     $$('[data-step]').forEach(button=>button.addEventListener('click',()=>{
       const id=button.closest('[data-addon-row]').dataset.addonRow;
       const a=catalog.addons.find(x=>x.id===id);
