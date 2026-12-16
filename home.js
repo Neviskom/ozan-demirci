@@ -1,64 +1,47 @@
 (() => {
-  'use strict';
-  const hero = document.querySelector('[data-home-carousel]');
-  if (!hero) return;
-  const frames = [...hero.querySelectorAll('[data-home-frame]')];
-  const thumbs = [...document.querySelectorAll('[data-home-thumb]')];
-  const rail = document.querySelector('.home-thumb-track');
-  const caption = document.querySelector('[data-home-view-label]');
-  const pause = document.querySelector('[data-home-pause]');
-  if (!frames.length || !thumbs.length || !rail || !caption || !pause) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, timer = 0, request = 0, autoplay = !motion.matches, visible = false;
-  function syncPause() {
-    pause.textContent = autoplay ? 'Ⅱ' : '▶';
-    pause.setAttribute('aria-label', autoplay ? 'Otomatik geçişi duraklat' : 'Otomatik geçişi başlat');
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (autoplay && visible && !document.hidden) timer = setTimeout(() => select((index + 1) % frames.length), 9000);
-  }
-  function stop() { autoplay=false; syncPause(); clearTimeout(timer); }
-  async function select(next, manual = false) {
-    if (!Number.isInteger(next)) return;
-    if (manual) stop();
-    next=(next+frames.length)%frames.length;
-    const currentRequest=++request;
-    const frame=frames[next];
-    try { if (frame.decode) await frame.decode(); }
-    catch { schedule(); return; }
-    if (currentRequest!==request) return;
-    index=next;
-    frames.forEach((f,i)=>f.classList.toggle('is-active',i===index));
-    thumbs.forEach((t,i)=>{
-      t.classList.toggle('is-active',i===index);
-      t.setAttribute('aria-pressed',String(i===index));
-    });
-    caption.textContent=thumbs[index].dataset.homeLabel;
-    if (manual && rail.scrollWidth>rail.clientWidth+1) {
-      const rect=thumbs[index].getBoundingClientRect(), track=rail.getBoundingClientRect();
-      if (rect.left<track.left || rect.right>track.right) rail.scrollBy({left:rect.left-track.left-(rail.clientWidth-rect.width)/2,behavior:motion.matches?'instant':'smooth'});
-    }
-    schedule();
-  }
-  thumbs.forEach((t,i)=>t.addEventListener('click',()=>select(i,true)));
-  document.querySelectorAll('[data-home-step]').forEach(el=>el.addEventListener('click',()=>select(index+Number(el.dataset.homeStep),true)));
-  rail.addEventListener('keydown',e=>{
-    if (e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
-    e.preventDefault();
-    const i=(index+(e.key==='ArrowRight'?1:-1)+frames.length)%frames.length;
-    select(i,true);
-    thumbs[i].focus({preventScroll:true});
-  });
-  pause.addEventListener('click',()=>{autoplay=!autoplay;syncPause();schedule();});
-  document.addEventListener('visibilitychange',schedule);
-  motion.addEventListener?.('change',e=>{if(e.matches)stop();});
-  document.querySelector('.home-thumb-row')?.addEventListener('focusin',e=>{if(e.target!==pause)stop();});
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries=>{
-      visible=entries[0].isIntersecting;
-      schedule();
-    },{threshold:.2}).observe(hero);
-  } else { visible=true; schedule(); }
-  syncPause();
+ 'use strict';
+ const hero=document.querySelector('[data-home-carousel]');
+ if(!hero)return;
+ const frames=[...hero.querySelectorAll('[data-home-frame]')], thumbs=[...document.querySelectorAll('[data-home-thumb]')];
+ const rail=document.querySelector('.home-thumb-track'), status=hero.querySelector('[data-home-view-label]');
+ const spots=[...hero.querySelectorAll('[data-home-spot]')], info=hero.querySelector('#home-spot-info');
+ let index=0, request=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function closeSpot(){info.hidden=true;spots.forEach(b=>b.setAttribute('aria-expanded','false'))}
+ spots.forEach(b=>b.addEventListener('click',()=>{
+   const open=b.getAttribute('aria-expanded')==='true';closeSpot();if(open)return;
+   info.querySelector('[data-spot-title-output]').textContent=b.dataset.spotTitle;
+   info.querySelector('[data-spot-copy-output]').textContent=b.dataset.spotCopy;
+   info.querySelector('[data-spot-link]').href=b.dataset.spotUrl;
+   info.hidden=false;b.setAttribute('aria-expanded','true');
+ }));
+ info.querySelector('[data-close-spot]').addEventListener('click',()=>{const active=spots.find(b=>b.getAttribute('aria-expanded')==='true');closeSpot();active?.focus()});
+ hero.addEventListener('keydown',e=>{if(e.key==='Escape'&&!info.hidden){const active=spots.find(b=>b.getAttribute('aria-expanded')==='true');closeSpot();active?.focus()}});
+ async function select(next){
+   if(!Number.isInteger(next))return;
+   next=(next+frames.length)%frames.length;
+   const token=++request, frame=frames[next];try{await frame.decode?.()}catch{return}
+   if(token!==request)return;
+   index=next;closeSpot();hero.dataset.activeAngle=String(index);
+   frames.forEach((f,i)=>{f.classList.toggle('is-active',i===index);if(i===index)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true')});
+   thumbs.forEach((t,i)=>{t.classList.toggle('is-active',i===index);t.setAttribute('aria-pressed',String(i===index))});
+   status.textContent=thumbs[index].dataset.homeLabel;
+   if(rail.scrollWidth>rail.clientWidth+1){
+      const r=thumbs[index].getBoundingClientRect(), track=rail.getBoundingClientRect();
+      if(r.left<track.left||r.right>track.right)rail.scrollBy({left:r.left-track.left-(rail.clientWidth-r.width)/2,behavior:reduce.matches?'auto':'smooth'});
+   }
+ }
+ thumbs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+ document.querySelectorAll('[data-home-step]').forEach(b=>b.addEventListener('click',()=>select(index+Number(b.dataset.homeStep))));
+ rail.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
+   const i=(index+(e.key==='ArrowRight'?1:-1)+frames.length)%frames.length;select(i);thumbs[i].focus({preventScroll:true});
+ });
+ const form=document.querySelector('#home-quick-form');
+ if(form){
+   const localNow=()=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+   const validate=()=>{const n=localNow(), date=n.year+'-'+n.month+'-'+n.day, time=n.hour+':'+n.minute;
+     form.elements.date.min=date;form.elements.time.setCustomValidity(form.elements.date.value===date&&form.elements.time.value&&form.elements.time.value<=time?'İleri bir saat seçin.':'')};
+   validate();form.elements.date.addEventListener('change',validate);form.elements.time.addEventListener('change',validate);form.addEventListener('submit',e=>{validate();if(!form.checkValidity()){e.preventDefault();form.reportValidity()}});
+ }
 })();

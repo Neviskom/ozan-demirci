@@ -192,6 +192,10 @@
     if(form){
       const service=url.searchParams.get('service');
       if([...form.elements.service.options].some(o=>o.value===service))form.elements.service.value=service;
+      const date=url.searchParams.get('date'), time=url.searchParams.get('time');
+      if(date && /^\d{4}-\d{2}-\d{2}$/.test(date))form.elements.date.value=date;
+      if(time && /^([01]\d|2[0-3]):[0-5]\d$/.test(time))form.elements.time.value=time;
+      if(date||time){url.searchParams.delete('date');url.searchParams.delete('time');history.replaceState(null,'',url.pathname+url.search+url.hash);}
     }
   }
   async function setupBooking(){
