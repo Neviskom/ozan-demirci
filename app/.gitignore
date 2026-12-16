@@ -1,0 +1,10 @@
+.data/
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+release/
+launch-config.json
+.release-approved
+*.tmp
