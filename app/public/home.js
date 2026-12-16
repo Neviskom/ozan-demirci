@@ -5,7 +5,7 @@
  const frames=[...hero.querySelectorAll('[data-home-frame]')], thumbs=[...document.querySelectorAll('[data-home-thumb]')];
  const rail=document.querySelector('.home-thumb-track'), status=hero.querySelector('[data-home-view-label]');
  const copy=hero.querySelector('.home-hero-inner');
- const copyNodes=Object.fromEntries(['headline','description'].map(key=>[key,hero.querySelector('[data-copy-'+key+']')]));
+ const copyNodes=Object.fromEntries(['first','accent','service','description'].map(key=>[key,hero.querySelector('[data-copy-'+key+']')]));
  const spots=[...hero.querySelectorAll('[data-home-spot]')], info=hero.querySelector('#home-spot-info');
  let index=0, request=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,7 +75,7 @@
    spots.forEach(b=>{
      const x=offsetX+imageWidth*Number(b.dataset.spotX)/100,y=offsetY+imageHeight*Number(b.dataset.spotY)/100;
      b.style.left=x+'px';b.style.top=y+'px';
-     const overlaps=area.width<=760&&x+area.left>=heading.left-10&&x+area.left<=heading.right+10&&y+area.top>=heading.top-10&&y+area.top<=heading.bottom+10;
+     const overlaps=x+area.left>=heading.left-10&&x+area.left<=heading.right+10&&y+area.top>=heading.top-10&&y+area.top<=heading.bottom+10;
      b.hidden=x<18||x>area.width-18||y<18||y>area.height-18||overlaps;
      if(b.hidden&&activeSpot===b)closeSpot();
    });
@@ -109,7 +109,10 @@
    frames.forEach((f,i)=>{f.classList.toggle('is-active',i===index);if(i===index)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true')});
    thumbs.forEach((t,i)=>{t.classList.toggle('is-active',i===index);t.setAttribute('aria-pressed',String(i===index))});
    const selected=thumbs[index].dataset;
-   copyNodes.headline.textContent=selected.sloganHeadline;
+   copyNodes.first.textContent=selected.sloganFirst;
+   copyNodes.accent.textContent=selected.sloganAccent;
+   copyNodes.service.textContent=selected.sloganService;
+   hero.querySelectorAll('[data-hero-icon]').forEach(el=>{el.hidden=Number(el.dataset.heroIcon)!==index});
    copyNodes.description.textContent=selected.sloganDescription;
    if(!reduce.matches&&copy.animate)copy.animate([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
    status.textContent=selected.homeLabel;
