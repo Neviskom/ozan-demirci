@@ -78,13 +78,18 @@
    info.style.setProperty('--tip-x',clamp(x-left,15,w-15)+'px');
  }
  function animateFlight(from,to){
-   if(!from||from===to||reduce.matches||!flight.animate)return;
+   if(reduce.matches)return;
+   // On the very first interaction there is no active marker yet. Begin the
+   // incoming light at the preceding visible marker, just as in the loop.
+   const list=visibleSpots();
+   if(!from&&list.length>1)from=list[(list.indexOf(to)-1+list.length)%list.length];
+   to.querySelector('.home-hotspot-dot')?.animate?.([{boxShadow:'0 0 0 0 #78d8ffdd'},{boxShadow:'0 0 0 15px #78d8ff00'}],{duration:680,easing:'ease-out'});
+   if(!from||from===to||!flight.animate)return;
    const area=hero.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
    const ax=a.left+a.width/2-area.left,ay=a.top+a.height/2-area.top,bx=b.left+b.width/2-area.left,by=b.top+b.height/2-area.top;
    const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI,length=Math.hypot(bx-ax,by-ay);
    flightAnimation?.cancel();flight.style.left=ax+'px';flight.style.top=ay+'px';flight.style.width=length+'px';flight.style.transform='rotate('+angle+'deg)';
    flightAnimation=flight.animate([{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 30% 0 0)',offset:.55},{opacity:.8,clipPath:'inset(0 0 0 55%)',offset:.8},{opacity:0,clipPath:'inset(0 0 0 100%)'}],{duration:620,easing:'cubic-bezier(.3,.8,.25,1)'});
-   to.querySelector('.home-hotspot-dot')?.animate([{boxShadow:'0 0 0 0 #78d8ffdd'},{boxShadow:'0 0 0 15px #78d8ff00'}],{duration:680,easing:'ease-out'});
  }
  function openSpot(b,auto=false){
    if(index!==0||b.hidden||tourActive)return;
@@ -102,7 +107,7 @@
    info.hidden=false;positionInfo();
    if(previous!==b&&!reduce.matches){
      animateFlight(previous,b);cardAnimation?.cancel();
-     cardAnimation=info.animate?.([{opacity:.15,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,delay:previous?125:0,easing:'ease-out'});
+     cardAnimation=info.animate?.([{opacity:.15,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,delay:125,easing:'ease-out'});
    }
    startAdvance();
  }
