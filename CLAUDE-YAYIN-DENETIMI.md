@@ -1,0 +1,50 @@
+# Stüdyo Kartal — Claude yayın öncesi teslimi (16 Aralık 2026)
+
+## Dal ve yayın sınırı
+
+- Depo: Neviskom/ozan-demirci
+- İnceleme dalı: chatgpt/studyo-kartal-premium-20261216, taslak PR #1.
+- Var olan GitHub Pages özel alan adı CNAME: ozan.neydiney.com.tr. Bunun nihai müşteri alan adı olduğu varsayılmamalı. Mevcut main, CNAME ve Pages ayarlarına dokunulmadı.
+- Kök statik önizleme app/public ile eşitlendi; kök HTML ve app/public taramaya kapalıdır (noindex/nofollow + robots). Kod incelemeden ve gerçek işletme verileri girilmeden main'e birleştirme/dağıtım yapma.
+- Kullanıcı son yayın yetkisini Claude'a ayırdı. Bu paket teknik yayın adayıdır; gerçek müşteri kabulü ve son altyapı onayı bekler.
+
+## Kapsam ve denetim
+
+- 29 sayfa: ana sayfa, 7 ayrı SEO hizmet açılış sayfası, 10 özgün blog rehberi, hizmet dizini, ekipman, fiyat, rezervasyon, tur, SSS, hakkımızda, iletişim, veri bilgilendirmesi ve 404.
+- Özgün title, açıklama ve H1, Türkçe HTML lang, iç bağlantılar ve görsellerin alt öznitelikleri, 404 durum kodu, 308 tekil rota yönlendirmeleri.
+- İndekslenebilir canlı sayfalar için canonical, OG ve Twitter kartları, WebSite, LocalBusiness, Service, Article ve BreadcrumbList JSON-LD; onaylı pakette sitemap 26 rotadan oluşur; 404, rezervasyon, veri bilgilendirmesi hariç.
+- İlk gerçek Chromium bağlantılı mobil tarama: 29 rota 390 px'de taşmasız; 320 px'de 1 gizlilik H1 taşması giderildi. Kullanıcı geri bildirimine göre mobil görünüm ayrıca yeniden çalışıldı: dar kenarlar, kartlarda daha az iç dolgu, tek katmanlı ekipman listesi, animasyonlu menü, mobil blogda süre/tarih görünmez.
+- Otomatik: 49 JS kaynak dosyası sözdizimi hatasız, 12 testten 11 başarılı, bir Playwright senaryosu çalıştırma ortamında bağımsız Chromium ikilisi olmadığı için atlandı. Gerçek bağlı tarayıcıda ekran kontrolleri ayrıdır. Test verileri geçici dizinlerde tutulur.
+- Tam 29 sayfalı izole fixture ile release üretimi, 26 canonical sitemap rotası ve JSON-LD test edildi. Fixture alan adı/adres/iletişim değerleri üretim verisi değildir; çıktı atılır.
+
+## Gerçek iş bilgileri — yayın engelleri
+
+1. Marka ve yasal işletme unvanı, gerçek adres (mahalle/sokak/kapı no, posta kodu), telefon, e-posta, yayın HTTPS alan adı. Gerçek harita ve çalışma saatleri varsa ekle.
+2. Envanter, kamera/mikrofon/lens/ışık modelleri, adet, kiralama bedeli, süre kapsamı, KDV dahil/hariç, iptal/değişiklik, teslim ve ödeme şartları. Şu an demo katalog; onaydan sonra app/public/catalog.json ve kaynak içeriklerini güncelle. Katalog sürümünü değiştir; demo:false yalnız teyit sonunda.
+3. Yapay zekâ ile oluşturulan stüdyo ve panorama görselleri konsepttir; gerçek mekân fotoğrafı olarak sunma. Gerçek fotoğraf ve panorama geldiğinde değiştir, alt metinlerini doğrula. Konsepti kullanacaksa müşterinin görebileceği şekilde açık tut ve işletme onayı al.
+4. Gerçek veri sorumlusu, iletişim, saklama ve silme süreci ile onaylanmış veri bilgilendirme metnini app/src/pages/privacy.mjs içine yaz. Üretim formunu bundan önce açma.
+5. Fiyat örneği, taslak, konsept metinleri, gösterilen özelliklerin gerçek işletmede olup olmadığı: tüm sayfalarda hem görünen içerik hem meta verilerini kontrol et. Sahte değerlendirme, puan, konum, kapasite, ödeme garantisi ekleme.
+6. Repo içine .env, gerçek müşteri verisi, launch-config.json, yönetici parolası koyma.
+
+## Yayın yolu
+
+GitHub Pages sadece statik vitrin sunabilir. Bu projede gerçek çekim talebini saklamak ve yönetmek için Node sunucusu gerekiyor; Pages üzerinden API ve admin çalışmaz. Otomatik uygunluk, ödeme ve kesin rezervasyon yok; yalnızca talep ve yetkilinin sonradan onayı var.
+
+Önizleme:
+```bash
+cd app
+npm run build
+npm run check
+npm test
+npm run pages:sync
+npm run pages:check
+```
+
+Gerçek yayın:
+- Onaylı işletme verileri girildikten sonra launch-config.example.json dosyasını yerelde launch-config.json olarak çoğalt; gerçek metin, fotoğraf ve katalog onaylarından sonra işaretleri aç.
+- npm run build && npm run check && npm test
+- npm run release:prepare : ayrı release/ üretir; repo kökünü/Pages'i otomatik değiştirmez.
+- Node 20+ veya güncel LTS, güvenli HTTPS reverse proxy, HOST=127.0.0.1, kalıcı DATA_DIR (public dışında), PUBLIC_ORIGIN gerçek HTTPS kökü, güçlü ADMIN_PASSWORD, süreç yöneticisi, yedekleme ve erişim sınırları.
+- Gerçek Node dağıtımında NODE_ENV=production ile **release/** dizininden çalıştır; kök statik demo veya app/ önizleme üzerinden değil.
+- Yayın öncesi HTTPS, 200/404/308, robots.txt ve sitemap.xml, canonical ve OG URL, gerçek içerik, web ve mobil tarayıcı, hatalı/başarılı talep, admin yetkisi ve form kayıt kontrolü. Test talebini belirgin şekilde işaretle ve işletme sürecine göre temizle.
+- Yayın sonrasında Search Console'a doğrulanmış alan adı ile sitemap gönder, indeksleme/404 ve Core Web Vitals izle. Canlı alan adı, sunucu ve gerçek veriler henüz onaylanmadığından canlı Google ölçümü veya sıralama garantisi verilmemiştir.

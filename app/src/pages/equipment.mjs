@@ -15,7 +15,7 @@ const productionCopy = {
  'short-clips':'Uzun video veya podcast kayıtlarından sosyal medya için kısa bölümler hazırlamak istiyorsan klip adedini çekim öncesinde belirle.'
 };
 export default {
- path:'/ekipmanlar/',title:'Kartal Çekim Stüdyosu Ekipmanları | Kamera, Ses ve Işık',
+ path:'/ekipmanlar/',title:'Kartal Stüdyo Ekipmanları | Kamera, Ses, Işık',
  description:'Kartal YouTube ve podcast stüdyosu için kamera, mikrofon, ışık ve akustik kayıt ekipmanlarını incele. Ek ekipman ile teknik hizmet fiyatlarını karşılaştır.',
  image:'/assets/equip-blue-camera.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="equipment">

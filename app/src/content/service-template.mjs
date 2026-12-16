@@ -84,5 +84,5 @@ export function servicePage(data) {
     </div></section>
     <section class="shell svc-cta-wrap"><div class="svc-cta"><div><h2>${e(cta.title)}</h2><p>${e(cta.description)}</p></div><div class="svc-action-row"><a class="button svc-primary" href="${e(reserve)}">Çekim planını oluştur <span aria-hidden="true">↗</span></a><a class="button svc-secondary" href="/iletisim/">Bize ulaş <span aria-hidden="true">→</span></a></div></div></section>
   `;
-  return {path,title:title+' | '+brand,description,image,body,styles:['/services.css']};
+  return {path,title:title+' | '+brand,description,image,body,type:'service',styles:['/services.css']};
 }

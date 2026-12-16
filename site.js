@@ -2,6 +2,7 @@
   'use strict';
   const nav = document.querySelector('#primary-nav');
   const toggle = document.querySelector('#mobile-toggle');
+  const mobile = window.matchMedia('(max-width: 1000px)');
   const triggers = Array.from(document.querySelectorAll('.nav-trigger'));
   function closeMenus(except) {
     triggers.forEach(btn => {
@@ -15,7 +16,11 @@
     if(!nav||!toggle)return;
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
-    nav.classList.toggle('mobile-open',open);
+    const mobileOpen=mobile.matches&&open;
+    nav.classList.toggle('mobile-open',mobileOpen);
+    document.body.classList.toggle('mobile-menu-open',mobileOpen);
+    for(const element of document.querySelectorAll('main,.site-footer'))element.inert=mobileOpen;
+    if(mobileOpen)nav.scrollTop=0;
     if(!open)closeMenus();
   }
   toggle?.addEventListener('click',()=>setNav(toggle.getAttribute('aria-expanded')!=='true'));
@@ -38,5 +43,5 @@
     else if(toggle?.getAttribute('aria-expanded')==='true'){setNav(false);toggle.focus();}
   });
   nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
-  window.matchMedia('(min-width: 1001px)').addEventListener?.('change',()=>setNav(false));
+  mobile.addEventListener?.('change',()=>setNav(false));
 })();

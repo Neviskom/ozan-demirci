@@ -44,3 +44,52 @@ test('İzole onaylı fixture: nested canonical, sitemap, robots ve gerçek işle
   assert.equal((await readFile(path.join(dir,'release/.release-approved'),'utf8')).trim(),'verified-release');
   assert.notEqual(run().status,0,'Yayın paketinin üstüne yazılmamalıdır');
 });
+
+test('29 sayfalık gerçek çıktı: yayına özel canonical, sitemap, Open Graph ve geçerli JSON-LD', async t=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'studio-full-release-fixture-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+  await mkdir(path.join(dir,'scripts'),{recursive:true});
+  await cp(path.join(root,'scripts/prepare-release.mjs'),path.join(dir,'scripts/prepare-release.mjs'));
+  for(const f of ['server.mjs','quote.mjs','package.json'])await cp(path.join(root,f),path.join(dir,f));
+  await cp(path.join(root,'public'),path.join(dir,'public'),{recursive:true});
+  const business={domain:'https://fixture-studio.dev',brand:'Stüdyo Kartal',legalName:'Fixture Company',streetAddress:'Fixture Sokak 1',addressLocality:'Kartal',addressRegion:'İstanbul',postalCode:'34860',telephone:'+90 212 555 01 02',email:'fixture@fixture-studio.dev',privacyApproved:true,visualsReviewed:true,businessInformationVerified:true,pricingVerified:true,heroPhotoIsReal:false};
+  // Deliberately test-only values in an automatically discarded directory.
+  await writeFile(path.join(dir,'launch-config.json'),JSON.stringify(business));
+  const catalogFile=path.join(dir,'public/catalog.json');
+  const catalog=JSON.parse(await readFile(catalogFile,'utf8'));catalog.demo=false;
+  await writeFile(catalogFile,JSON.stringify(catalog));
+  const privacy=path.join(dir,'public/gizlilik/index.html');
+  let html=await readFile(privacy,'utf8');
+  await writeFile(privacy,html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,'<main><h1>Fixture privacy</h1><p>Non-production automated verification.</p></main>'));
+  const result=spawnSync(process.execPath,['scripts/prepare-release.mjs'],{cwd:dir,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  const manifest=JSON.parse(await readFile(path.join(dir,'public/site-manifest.json'),'utf8'));
+  const sitemap=await readFile(path.join(dir,'release/public/sitemap.xml'),'utf8');
+  const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  const urls=[];
+  const schemaCounts={Article:0,Service:0,LocalBusiness:0,BreadcrumbList:0};
+  for(const page of manifest){
+    const noindex=['/gizlilik/','/rezervasyon/','/404.html'].includes(page.path);
+    const url=business.domain+page.path;
+    const rel=page.path==='/404.html'?'404.html':page.path.slice(1)+'index.html';
+    const output=await readFile(path.join(dir,'release/public',rel),'utf8');
+    const robot=output.match(/<meta name="robots" content="([^"]+)">/)?.[1];
+    assert.equal(robot,noindex?'noindex,follow':'index,follow,max-image-preview:large',page.path);
+    const canonical=[...output.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m=>m[1]);
+    assert.deepEqual(canonical,page.path==='/404.html'?[]:[url]);
+    if(!noindex)urls.push(url);
+    assert.match(output,/<meta name="twitter:title" content="/);
+    assert.match(output,/<meta property="og:image" content="https:\/\/fixture-studio\.dev\/assets\//);
+    for(const schema of output.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
+      const parsed=JSON.parse(schema[1]);
+      if(Object.hasOwn(schemaCounts,parsed['@type']))schemaCounts[parsed['@type']]++;
+      if(parsed['@type']==='Article')assert.equal(parsed.headline,page.headline);
+      if(parsed['@type']==='Service')assert.equal(parsed.provider['@id'],business.domain+'/#business');
+    }
+  }
+  assert.deepEqual(locations.sort(),urls.sort());
+  assert.equal(schemaCounts.Article,manifest.filter(p=>p.type==='article').length);
+  assert.equal(schemaCounts.Service,manifest.filter(p=>p.type==='service').length);
+  assert.equal(schemaCounts.LocalBusiness,1);
+  assert.equal(schemaCounts.BreadcrumbList,urls.length-1);
+  assert.match(await readFile(path.join(dir,'release/public/robots.txt'),'utf8'),/Sitemap: https:\/\/fixture-studio\.dev\/sitemap\.xml/);
+});

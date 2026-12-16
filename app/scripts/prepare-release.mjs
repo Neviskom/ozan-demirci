@@ -30,10 +30,15 @@ const raw = JSON.parse(readFileSync(manifestFile,'utf8'));
 const manifest = Array.isArray(raw) ? raw : raw.pages;
 if (!Array.isArray(manifest) || !manifest.length) throw Error('Sayfa manifesti boş.');
 const routePattern = /^\/(?:[a-z0-9-]+\/)*$/;
-const validRoutes = new Set();
+const validRoutes = new Set(), titles = new Set(), descriptions = new Set();
 const pages = manifest.map(page => {
   if (typeof page.path !== 'string' || (!routePattern.test(page.path) && page.path !== '/404.html') || validRoutes.has(page.path)) throw Error('Geçersiz veya tekrar eden rota: '+page.path);
   if (typeof page.title !== 'string' || typeof page.description !== 'string' || !page.title.trim() || !page.description.trim()) throw Error('SEO meta bilgisi eksik: '+page.path);
+  for(const [value,set] of [[page.title,titles],[page.description,descriptions]]) {
+    const normalized=value.trim().toLocaleLowerCase('tr-TR');
+    if(set.has(normalized))throw Error('Tekrar eden SEO meta bilgisi: '+page.path);
+    set.add(normalized);
+  }
   validRoutes.add(page.path);
   const rel = page.path === '/404.html' ? '404.html' : page.path.slice(1)+'index.html';
   const source=resolve(root,'public',rel);
@@ -86,12 +91,13 @@ function schemaFor(page,url) {
   const result=[];
   if (page.path==='/') result.push(local, {'@context':'https://schema.org','@type':'WebSite',name:c.brand,url:base+'/'});
   if (page.type==='article') {
-    const article={'@context':'https://schema.org','@type':'Article',headline:replacement(page.title),description:replacement(page.description),mainEntityOfPage:url,publisher,author:publisher,inLanguage:'tr-TR'};
+    const article={'@context':'https://schema.org','@type':'Article',headline:replacement(page.headline||page.title),description:replacement(page.description),mainEntityOfPage:url,publisher,author:publisher,inLanguage:'tr-TR'};
     if (/^\d{4}-\d{2}-\d{2}$/.test(page.published || '')) article.datePublished=page.published;
     const image=imageURL(page.image);
     if (image) article.image=image;
     result.push(article);
   }
+  if (page.type==='service') result.push({'@context':'https://schema.org','@type':'Service',name:replacement(page.headline||page.title),description:replacement(page.description),url,provider:{'@id':base+'/#business'},areaServed:{'@type':'City',name:c.addressLocality}});
   if (page.path !== '/' && page.path !== '/404.html') {
     const items=[{'@type':'ListItem',position:1,name:'Ana Sayfa',item:base+'/'}];
     if (page.path.startsWith('/blog/') && page.path!=='/blog/') items.push({'@type':'ListItem',position:2,name:'Blog',item:base+'/blog/'});
@@ -119,7 +125,7 @@ try {
     html=html.replace(/<([a-z][\w:-]*)\b[^>]*\bdata-staging-only=["']true["'][^>]*>[\s\S]*?<\/\1>/gi,'');
     html=removeMeta(html,'robots');
     for(const property of ['og:url','og:image','og:title','og:description','og:type']) html=removeMeta(html,property,'property');
-    html=removeMeta(html,'twitter:card');
+    for(const key of ['twitter:card','twitter:title','twitter:description','twitter:image']) html=removeMeta(html,key);
     html=html.replace(/<link\s+[^>]*\brel=["']canonical["'][^>]*>/gi,'')
       .replace(/<script\s+[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,'')
       .replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(replacement(page.title))+'</title>');
@@ -129,7 +135,8 @@ try {
     let tags='<meta name="description" content="'+esc(replacement(page.description))+'">\n<meta name="robots" content="'+(index?'index,follow,max-image-preview:large':'noindex,follow')+'">\n';
     if(page.path!=='/404.html') tags+='<link rel="canonical" href="'+esc(url)+'">\n<meta property="og:url" content="'+esc(url)+'">\n';
     tags+='<meta property="og:title" content="'+esc(replacement(page.title))+'">\n<meta property="og:description" content="'+esc(replacement(page.description))+'">\n<meta property="og:type" content="'+(page.type==='article'?'article':'website')+'">\n';
-    if(image) tags+='<meta property="og:image" content="'+esc(image)+'">\n<meta name="twitter:card" content="summary_large_image">\n';
+    tags+='<meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">\n<meta name="twitter:title" content="'+esc(replacement(page.title))+'">\n<meta name="twitter:description" content="'+esc(replacement(page.description))+'">\n';
+    if(image) tags+='<meta property="og:image" content="'+esc(image)+'">\n<meta name="twitter:image" content="'+esc(image)+'">\n';
     if(index) tags+=schemaFor(page,url);
     if(!/<\/head>/i.test(html)) throw Error('HTML head eksik: '+page.path);
     html=html.replace(/<\/head>/i,()=>tags+'\n</head>');

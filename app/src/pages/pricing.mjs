@@ -8,7 +8,7 @@ const compareEquipment=[
  ['Teknik operatör',p=>p.includedAddonIds.includes('operator')?'Dahil':'Ek hizmet']
 ];
 export default {
- path:'/fiyatlar/',title:'Kartal Kiralık Stüdyo Fiyatları ve Çekim Paketleri',
+ path:'/fiyatlar/',title:'Kartal Stüdyo Kiralama Fiyatları ve Paketleri',
  description:'Kartal’da YouTube ve podcast stüdyo kiralama fiyatlarını saatlik, yarım ve tam günlük paketlere göre karşılaştır. Ek ekipman ile çekim ücretini hesapla.',
  image:'/assets/studio-podcast.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="pricing">

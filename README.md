@@ -14,6 +14,7 @@ GitHub deposunun kökündeki `index.html`, bölüm klasörleri, `assets/`, CSS v
 - `app/src/content/`: ortak sayfa içerikleri ve şablon yardımcıları.
 - `app/public/`: yerel önizleme için üretilen statik site, katalog, görseller ve istemci kodu.
 - `app/scripts/build.mjs`: sayfa kaynaklarından statik çıktı oluşturur.
+- `app/scripts/sync-pages.mjs`: yalnızca taramaya kapalı önizleme dosyalarını depo köküyle eşitler; `CNAME` ve `.nojekyll` değişmez.
 - `app/server.mjs`, `app/quote.mjs`: gerçek talep alma API'si, fiyat doğrulaması ve yetki korumalı yönetim ekranı.
 - `app/tests/`: otomatik testler.
 - `app/scripts/prepare-release.mjs`: doğrulanmış işletme bilgileriyle izole yayın paketi üretir; kendi başına dağıtım yapmaz.
@@ -62,6 +63,9 @@ Fiyatlar, stok/ekipman sınıfları ve paket sınırları `public/catalog.json` 
 npm run build
 npm run check
 npm test
+# Yalnızca depo içindeki app/ klasöründe:
+npm run pages:sync
+npm run pages:check
 ```
 
 Testler, geçici veri dizinlerinde çalışır; müşteri kaydı oluşturmaz. Sayfa manifesti, sayfa yolları, SEO başlık ve açıklamaları, kaynaklar, iç bağlantılar, fiyat hesapları, rezervasyon validasyonu, kaynak gizliliği, hız sınırı ve yönetim girişini denetler.
@@ -71,6 +75,8 @@ Tarayıcı kontrolleri için Playwright ve Chromium isteğe bağlıdır. Gelişt
 ## SEO ve yayın
 
 İnceleme sürümü kasıtlı olarak `noindex,nofollow` ve `robots.txt` ile taramaya kapalıdır. Node hizmeti ayrıca `X-Robots-Tag` başlığını gönderir. Yapılandırılmış gerçek işletme verisi, canonical URL ve canlı sitemap yalnızca doğrulanmış yayın paketine eklenir.
+
+Claude için depo kökündeki `CLAUDE-YAYIN-DENETIMI.md` dosyasındaki geçiş kontrol listesini izleyin. GitHub Pages kökündeki önizleme çıktısı, gerçek rezervasyon API’sinin yerine geçmez.
 
 Yayın öncesi:
 

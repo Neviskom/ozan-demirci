@@ -377,3 +377,6 @@
  .inner-page .svc-process li>h3{margin:0}
 }
 @media(prefers-reduced-motion:reduce){.inner-page .bk-service-photo>img{transition:none}.inner-page .bk-service-card:hover .bk-service-photo>img{transform:none}}
+
+/* Narrow phones: legal headings must wrap inside the same card. */
+@media(max-width:420px){.inner-page .info-legal h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:anywhere;text-wrap:balance}.inner-page .info-legal h2{overflow-wrap:anywhere}}
