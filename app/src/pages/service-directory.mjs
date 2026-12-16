@@ -2,7 +2,7 @@ import {serviceHero,serviceCards,services} from '../content/service-template.mjs
 const path='/studyo-hizmetleri/';
 const image='/assets/studio-blue.webp';
 const hero = serviceHero({
-  path,h1:'Her içeriğin kendine ait bir çekim alanı var.',
+  path,h1:'Her içeriğin kendine ait bir çekim alanı var',
   lead:'Kamera önü anlatımından podcast sohbetine, green screen projelerinden kurumsal röportajlara kadar çekim amacına uygun hizmeti seç. Süre, ekipman ve teslim planını kendin oluştur.',
   eyebrow:'Stüdyo hizmetleri · Kartal',image,alt:'Çoklu kamera ve LED ışıklarla tasarlanmış çekim stüdyosu konsepti',
   primaryLabel:'Rezervasyon oluştur'
@@ -39,6 +39,6 @@ export default {
         <details><summary>Rezervasyon talebi ile çekim günü kesinleşir mi?<span aria-hidden="true">+</span></summary><div>Hayır. Rezervasyon formu talep oluşturur; seçilen tarih, saat, ekipman, fiyat ve koşullar gerçek işletme onayıyla kesinleşir.</div></details>
       </div>
     </section>
-    <section class="shell svc-cta-wrap"><div class="svc-cta"><div><h2>Bir fikrin varsa çekim planın da olsun.</h2><p>Hizmetini ve tarihini seç. Ekipman ve süre tercihlerinle rezervasyon talebini oluştur.</p></div><div class="svc-action-row"><a class="button svc-primary" href="/rezervasyon/">Rezervasyon yap <span aria-hidden="true">↗</span></a><a class="button svc-secondary" href="/iletisim/">İletişim <span aria-hidden="true">→</span></a></div></div></section>
+    <section class="shell svc-cta-wrap"><div class="svc-cta"><div><h2>Bir fikrin varsa çekim planın da olsun</h2><p>Hizmetini ve tarihini seç. Ekipman ve süre tercihlerinle rezervasyon talebini oluştur.</p></div><div class="svc-action-row"><a class="button svc-primary" href="/rezervasyon/">Rezervasyon yap <span aria-hidden="true">↗</span></a><a class="button svc-secondary" href="/iletisim/">İletişim <span aria-hidden="true">→</span></a></div></div></section>
   `
 };

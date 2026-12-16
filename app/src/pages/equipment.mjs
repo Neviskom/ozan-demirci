@@ -5,7 +5,7 @@ export default {
  description:'YouTube ve podcast çekimlerine yönelik kamera, mikrofon, profesyonel ışık ve stüdyo ses ekipmanlarını keşfet. Paketine ek cihaz ve teknik hizmet seç.',
  image:'/assets/equip-blue-camera.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="equipment">
- ${pageHero({kicker:'Stüdyo ekipmanları',title:'Görüntü net. Ses berrak. Kontrol sende.',description:'Kamera, mikrofon, ışık ve kayıt sistemlerini çekimin ihtiyaçlarına göre bir araya getir. İhtiyaç duyduğun ek ekipmanı paketine dahil et.',image:'/assets/studio-blue.webp',alt:'Kameralar ve stüdyo ışıklarının kurulduğu mavi tonlu çekim alanı',link:'#ekipman-katalogu',cta:'Ekipmanları keşfet',secondary:'Paketleri incele'})}
+ ${pageHero({kicker:'Stüdyo ekipmanları',title:'Görüntü net. Ses berrak. Kontrol sende',description:'Kamera, mikrofon, ışık ve kayıt sistemlerini çekimin ihtiyaçlarına göre bir araya getir. İhtiyaç duyduğun ek ekipmanı paketine dahil et.',image:'/assets/studio-blue.webp',alt:'Kameralar ve stüdyo ışıklarının kurulduğu mavi tonlu çekim alanı',link:'#ekipman-katalogu',cta:'Ekipmanları keşfet',secondary:'Paketleri incele'})}
  <section id="ekipman-katalogu" class="shell bk-section">
  <div class="bk-section-intro bk-section-split"><div><p class="bk-kicker">Teknik altyapı</p><h2>Çekimini güçlendiren ekipmanlar</h2><p>İçerik formatına uygun görüntü, ses ve ışık düzenini oluştur. Paketinde yer alan temel ekipmanlara ek seçim yapabilirsin.</p></div><a class="bk-text-button" href="/studyo-turu/">Stüdyoyu 360° keşfet →</a></div>
  ${draftNote('Bu katalogda model, adet ve kiralama ücretleri örnektir; gerçek envanter yayın öncesinde doğrulanacaktır.')}

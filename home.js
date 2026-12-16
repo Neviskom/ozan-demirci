@@ -4,6 +4,7 @@
  if(!hero)return;
  const frames=[...hero.querySelectorAll('[data-home-frame]')], thumbs=[...document.querySelectorAll('[data-home-thumb]')];
  const rail=document.querySelector('.home-thumb-track'), status=hero.querySelector('[data-home-view-label]');
+ const copyNodes=Object.fromEntries(['lead','accent','line1','line2'].map(key=>[key,hero.querySelector('[data-copy-'+key+']')]));
  const spots=[...hero.querySelectorAll('[data-home-spot]')], info=hero.querySelector('#home-spot-info');
  let index=0, request=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,7 +26,12 @@
    index=next;closeSpot();hero.dataset.activeAngle=String(index);
    frames.forEach((f,i)=>{f.classList.toggle('is-active',i===index);if(i===index)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true')});
    thumbs.forEach((t,i)=>{t.classList.toggle('is-active',i===index);t.setAttribute('aria-pressed',String(i===index))});
-   status.textContent=thumbs[index].dataset.homeLabel;
+   const selected=thumbs[index].dataset;
+   copyNodes.lead.textContent=selected.sloganLead;
+   copyNodes.accent.textContent=selected.sloganAccent;
+   copyNodes.line1.textContent=selected.sloganLine1;
+   copyNodes.line2.textContent=selected.sloganLine2;
+   status.textContent=selected.homeLabel;
    if(rail.scrollWidth>rail.clientWidth+1){
       const r=thumbs[index].getBoundingClientRect(), track=rail.getBoundingClientRect();
       if(r.left<track.left||r.right>track.right)rail.scrollBy({left:r.left-track.left-(rail.clientWidth-r.width)/2,behavior:reduce.matches?'auto':'smooth'});

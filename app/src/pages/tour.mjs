@@ -11,7 +11,7 @@ export default {
       <div class="tour-intro-layout">
         <div>
           <p class="tour-overline"><span class="tour-live-dot"></span> STÜDYOYU YAKINDAN KEŞFET</p>
-          <h1>Her açıdan<br><span>ilham veren bir stüdyo.</span></h1>
+          <h1>Her açıdan<br><span>ilham veren bir stüdyo</span></h1>
         </div>
         <div class="tour-intro-copy"><p>İçeriğini üretmeye başlamadan önce sahneyi tanı. Kamerayı kendin yönlendir, kayıt ortamını incele ve çekimine uygun düzeni seç.</p><a href="/rezervasyon/" class="button tour-reserve">Çekimimi planla <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -46,7 +46,7 @@ export default {
     </section>
 
     <section class="tour-areas shell" aria-labelledby="tour-areas-title">
-      <div class="tour-areas-header"><div><p class="tour-overline">ÇEKİM FORMATLARI</p><h2 id="tour-areas-title">Her format için farklı bir sahne.</h2></div><p>İhtiyacına uygun stüdyo düzenini seç. Çekim koşullarını, ekipmanları ve rezervasyon seçeneklerini ayrı ayrı incele.</p></div>
+      <div class="tour-areas-header"><div><p class="tour-overline">ÇEKİM FORMATLARI</p><h2 id="tour-areas-title">Her format için farklı bir sahne</h2></div><p>İhtiyacına uygun stüdyo düzenini seç. Çekim koşullarını, ekipmanları ve rezervasyon seçeneklerini ayrı ayrı incele.</p></div>
       <div class="tour-area-grid">
         <a class="tour-area-card" href="/youtube-studyosu/"><img src="/assets/studio-blue.webp" width="640" height="400" loading="lazy" alt="Kamera ve ışıklarla hazırlanmış YouTube stüdyosu konsepti"><div><strong>YouTube &amp; video</strong><span>Çok kameralı çekim düzeni <b aria-hidden="true">↗</b></span></div></a>
         <a class="tour-area-card" href="/podcast-studyosu/"><img src="/assets/studio-podcast.webp" width="640" height="400" loading="lazy" alt="Ahşap masa ve yayın mikrofonlu podcast stüdyosu konsepti"><div><strong>Podcast &amp; söyleşi</strong><span>Ses ve görüntü kayıt alanı <b aria-hidden="true">↗</b></span></div></a>
@@ -54,6 +54,6 @@ export default {
       </div>
     </section>
 
-    <section class="tour-cta shell"><div><h2>Sıradaki sahne senin.</h2><p>Kayıt formatını, ekipmanlarını ve çekim saatini belirle.</p></div><div><a class="button tour-reserve" href="/rezervasyon/">Rezervasyon oluştur <span aria-hidden="true">↗</span></a><a class="tour-cta-alt" href="/fiyatlar/">Paketleri incele →</a></div></section>
+    <section class="tour-cta shell"><div><h2>Sıradaki sahne senin</h2><p>Kayıt formatını, ekipmanlarını ve çekim saatini belirle.</p></div><div><a class="button tour-reserve" href="/rezervasyon/">Rezervasyon oluştur <span aria-hidden="true">↗</span></a><a class="tour-cta-alt" href="/fiyatlar/">Paketleri incele →</a></div></section>
   `
 };

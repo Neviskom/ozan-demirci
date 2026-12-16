@@ -3,7 +3,7 @@ export default servicePage({
   path:'/istanbul-anadolu-yakasi-studyosu/',
   title:'Anadolu Yakası Video ve Podcast Stüdyosu',
   description:'İstanbul Anadolu Yakası’nda Kartal bölgesinde video, YouTube ve podcast stüdyosu araştıran ekipler için çekim, ekipman ve ulaşım planlama rehberi.',
-  h1:'Anadolu Yakası’nda çekim. Planını Kartal’dan kur.',
+  h1:'Anadolu Yakası’nda çekim. Planını Kartal’dan kur',
   lead:'İstanbul’un Anadolu Yakası’nda bir video veya ses kaydı planlıyorsan ekip buluşması, ekipman, süre ve ulaşım detaylarını tek bir çekim planında değerlendir.',
   eyebrow:'İstanbul Anadolu Yakası · Kartal',service:'other',
   image:'/assets/studio-lounge.webp',alt:'Anadolu Yakası’nda planlanan modern kiralık çekim ve hazırlık alanı konsepti',
@@ -35,5 +35,5 @@ export default servicePage({
     ['Çekim için kendi ekibimi ve cihazlarımı getirebilir miyim?','Kişi sayısı, ekipman boyutu ve bağlantı ihtiyaçlarını proje notlarına ekle. Alan, erişim ve teknik uyumluluk rezervasyon öncesinde teyit edilir.']
   ]},
   related:['/kiralik-cekim-studyosu/','/podcast-studyosu/','/kurumsal-video/'],
-  cta:{title:'İstanbul’daki bir sonraki çekimini organize et.',description:'Ekip bilgilerini, kayıt formatını ve tarih tercihini paylaş; çekim kapsamını ve adres bilgisini onay öncesinde netleştir.'}
+  cta:{title:'İstanbul’daki bir sonraki çekimini organize et',description:'Ekip bilgilerini, kayıt formatını ve tarih tercihini paylaş; çekim kapsamını ve adres bilgisini onay öncesinde netleştir.'}
 });

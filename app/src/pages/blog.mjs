@@ -13,7 +13,7 @@ export default {
  image:'/assets/studio-blue.webp',
  styles:['/blog.css'],
  body:`<div class="blog-index-top"><div class="shell blog-breadcrumb"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></div>
- <div class="shell blog-index-intro"><div><span class="blog-index-eyebrow">STÜDYO KARTAL BLOG</span><h1>Çekim ve stüdyo<br>rehberi<span>.</span></h1></div>
+ <div class="shell blog-index-intro"><div><span class="blog-index-eyebrow">STÜDYO KARTAL BLOG</span><h1>Çekim ve stüdyo<br>rehberi</h1></div>
  <p>Kamera karşısına geçmeden önce bilmeniz gerekenler. YouTube, podcast, ışık, ses ve prodüksiyon hakkında uygulanabilir rehberler.</p></div>
  <div class="shell"><nav class="blog-category-nav" aria-label="Blog kategorileri"><a href="#one-cikan">Öne çıkan</a>${groups.map(g=>`<a href="#${g.id}">${g.title}</a>`).join('')}</nav></div></div>
  <div class="shell blog-index-body">

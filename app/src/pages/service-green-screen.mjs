@@ -3,7 +3,7 @@ export default servicePage({
   path:'/green-screen-studyosu/',
   title:'Kartal Green Screen Stüdyosu Kiralama',
   description:'Kartal green screen stüdyosu: yeşil fon, chroma key, eğitim ve sanal arka plan çekimleri için kamera ve ışık planını incele.',
-  h1:'Green screen stüdyosu. Arka planını sen belirle.',
+  h1:'Green screen stüdyosu. Arka planını sen belirle',
   lead:'Bir eğitim videosundan sanal sunuma, fonu çekimden sonra değiştirebileceğin içerikler için ışık, kadraj ve teslim planını hazırla.',
   eyebrow:'Green screen · Kartal',service:'green-screen',
   image:'/assets/studio-green.webp',alt:'Dengeli LED aydınlatmaya sahip yeşil arka planlı chroma key çekim stüdyosu konsepti',
@@ -35,5 +35,5 @@ export default servicePage({
     ['Arka plan değiştirme kiralama paketine dahil mi?','Çekim ve sonradan arka plan uygulaması farklı işlerdir. Montaj kapsamı, hedef arka plan ve teslim süresi çekim öncesinde ayrıca değerlendirilir.']
   ]},
   related:['/youtube-studyosu/','/kurumsal-video/','/kiralik-cekim-studyosu/'],
-  cta:{title:'Çekim ortamını hayalindeki sahneye dönüştür.',description:'Arka plan taslağını ve video formatını gönder; uygun fon, ışık ve çekim süresiyle planını oluştur.'}
+  cta:{title:'Çekim ortamını hayalindeki sahneye dönüştür',description:'Arka plan taslağını ve video formatını gönder; uygun fon, ışık ve çekim süresiyle planını oluştur.'}
 });

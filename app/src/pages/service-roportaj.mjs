@@ -3,7 +3,7 @@ export default servicePage({
   path:'/roportaj-studyosu/',
   title:'Kartal Kiralık Röportaj Stüdyosu',
   description:'Kartal’da video röportajı çekmek için konuk düzeni, mikrofon, kamera açıları ve ışık seçeneklerini planla. Stüdyo kiralama paketlerini keşfet.',
-  h1:'Röportaj stüdyosu. Hikâyelerin doğal sesi.',
+  h1:'Röportaj stüdyosu. Hikâyelerin doğal sesi',
   lead:'Uzman görüşleri, portre söyleşileri ve iki kişilik röportajlar için konukların rahat konuşabileceği, kamera ve ses düzeni düşünülmüş bir çekim ortamı planla.',
   eyebrow:'Röportaj stüdyosu · Kartal',service:'corporate',
   image:'/assets/studio-podcast.webp',alt:'İki konuk için koltuk ve mikrofonlarla hazırlanmış söyleşi seti konsepti',
@@ -35,5 +35,5 @@ export default servicePage({
     ['Röportajdan sosyal medyaya klip çıkarılabilir mi?','Görüşme sırasında öne çıkan anların belirlenmesi iyi bir başlangıçtır. Dikey kadraj ve kısa klip montajı ayrı bir teslim ihtiyacı olarak planlanabilir.']
   ]},
   related:['/podcast-studyosu/','/kurumsal-video/','/youtube-studyosu/'],
-  cta:{title:'Sıradaki konuğuna iyi bir kayıt deneyimi hazırla.',description:'Konuşmacı sayısını, çekim süresini ve röportaj biçimini belirle. Çekim talebini oluştur.'}
+  cta:{title:'Sıradaki konuğuna iyi bir kayıt deneyimi hazırla',description:'Konuşmacı sayısını, çekim süresini ve röportaj biçimini belirle. Çekim talebini oluştur.'}
 });

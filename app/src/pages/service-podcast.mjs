@@ -3,7 +3,7 @@ export default servicePage({
   path:'/podcast-studyosu/',
   title:'Kartal Podcast ve Video Podcast Stüdyosu',
   description:'Kartal podcast stüdyosu kiralama: tek kişilik kayıt, konuklu sohbet ve video podcast için mikrofon, kamera ve paket seçeneklerini incele.',
-  h1:'Podcast stüdyosu. Sesine kulak verilsin.',
+  h1:'Podcast stüdyosu. Sesine kulak verilsin',
   lead:'İster tek başına anlat, ister konuklarınla yeni bir sohbete başla. Ses odaklı kayıt ve video podcast ihtiyaçlarını tek bir çekim planında topla.',
   image:'/assets/studio-podcast.webp',alt:'Ahşap dekor, iki koltuk ve mikrofon kollu masa ile tasarlanmış podcast kayıt stüdyosu konsepti',
   eyebrow:'Podcast stüdyosu · Kartal',service:'podcast',
@@ -36,5 +36,5 @@ export default servicePage({
     ['Podcast düzenlemesi de planlanabilir mi?','Ham kayıt tesliminden farklı olarak düzenleme, video kurgu ve kısa tanıtım klipleri ek kapsam olabilir. İhtiyacın olan teslim biçimini rezervasyon talebinde açıkla.']
   ]},
   related:['/youtube-studyosu/','/roportaj-studyosu/','/kiralik-cekim-studyosu/'],
-  cta:{title:'Sohbetin için mikrofonları hazırla.',description:'Bölüm formatın ve konuk sayınla birlikte kayıt gününü planla; ekipman ve süre seçimini yap.'}
+  cta:{title:'Sohbetin için mikrofonları hazırla',description:'Bölüm formatın ve konuk sayınla birlikte kayıt gününü planla; ekipman ve süre seçimini yap.'}
 });

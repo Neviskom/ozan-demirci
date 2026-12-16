@@ -3,7 +3,7 @@ export default servicePage({
   path:'/kurumsal-video/',
   title:'Kartal Kurumsal Video Çekim Stüdyosu',
   description:'Kartal kurumsal video stüdyosu: marka tanıtımı, ekip eğitimleri, yönetici konuşmaları ve uzman röportajları için çekim planını oluştur.',
-  h1:'Kurumsal video çekimi. Markanın hikâyesi görünür olsun.',
+  h1:'Kurumsal video çekimi. Markanın hikâyesi görünür olsun',
   lead:'Marka anlatımı, yönetici mesajı, eğitim içeriği ve uzman görüşleri için tutarlı görsel dil, anlaşılır ses ve verimli bir çekim planı oluştur.',
   eyebrow:'Kurumsal video · Kartal',service:'corporate',
   image:'/assets/studio-lounge.webp',alt:'Kurumsal kamera önü anlatım ve röportajlar için modern, sıcak ışıklı stüdyo dekoru konsepti',
@@ -36,5 +36,5 @@ export default servicePage({
     ['Videonun son halini teslim almak mümkün mü?','Ham kayıt ile kurgu, başlıklar ve kısa sürümler farklı kapsamlar olabilir. Onay akışı ve kurgu beklentilerinin teklif aşamasında açık olması gerekir.']
   ]},
   related:['/roportaj-studyosu/','/green-screen-studyosu/','/youtube-studyosu/'],
-  cta:{title:'Markanın bir sonraki projesini planlayalım.',description:'Video türünü, çekim gününü ve teslim beklentini belirt; projen için ekipman ve süre seçeneklerini değerlendir.'}
+  cta:{title:'Markanın bir sonraki projesini planlayalım',description:'Video türünü, çekim gününü ve teslim beklentini belirt; projen için ekipman ve süre seçeneklerini değerlendir.'}
 });

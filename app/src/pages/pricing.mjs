@@ -12,7 +12,7 @@ export default {
  description:'Saatlik, yarım günlük ve tam günlük YouTube ve podcast stüdyo kiralama paketlerini karşılaştır. Çekim süreni, ek ekipmanını ve tahmini tutarı hesapla.',
  image:'/assets/studio-podcast.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="pricing">
- ${pageHero({kicker:'Stüdyo kiralama fiyatları',title:'İhtiyacına göre planla, bütçeni baştan bil.',description:'Çekimin süresini, kamera ve mikrofon ihtiyacını belirle. Sana uygun stüdyo paketini seç ve tahmini maliyeti tek ekranda hesapla.',image:'/assets/studio-podcast.webp',alt:'Ahşap panelli, profesyonel mikrofonlu podcast stüdyo konsepti',link:'#kiralama-paketleri',cta:'Paketleri karşılaştır',secondary:'Ekipman kataloğu',secondaryLink:'/ekipmanlar/'})}
+ ${pageHero({kicker:'Stüdyo kiralama fiyatları',title:'İhtiyacına göre planla, bütçeni baştan bil',description:'Çekimin süresini, kamera ve mikrofon ihtiyacını belirle. Sana uygun stüdyo paketini seç ve tahmini maliyeti tek ekranda hesapla.',image:'/assets/studio-podcast.webp',alt:'Ahşap panelli, profesyonel mikrofonlu podcast stüdyo konsepti',link:'#kiralama-paketleri',cta:'Paketleri karşılaştır',secondary:'Ekipman kataloğu',secondaryLink:'/ekipmanlar/'})}
  <section id="kiralama-paketleri" class="bk-section shell"><div class="bk-section-intro"><p class="bk-kicker">Kiralama paketleri</p><h2>Her çekim için farklı bir plan</h2><p>Temel YouTube çekiminden tam günlük prodüksiyona kadar kapsam ve süreyi karşılaştır.</p></div>
  ${draftNote('Fiyatlar ve paket içerikleri örnektir. Kesin ücret, çekim kapsamı ve stüdyo onayından sonra belirlenir.')}
  ${packageCards()}</section>

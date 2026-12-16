@@ -4,7 +4,7 @@ export default {
  description:'Kartal YouTube, podcast, green screen ve kurumsal video stüdyosu için çekim tarihini, paketini ve ekipmanlarını seçerek rezervasyon talebi oluştur.',
  image:'/assets/studio-blue.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="reservation">
- <section class="bk-reservation-head"><div class="shell"><p class="bk-kicker">Çekim rezervasyonu</p><h1>Bir sonraki çekimin burada başlıyor.</h1><p>Çekim türünü, tarihini ve teknik ihtiyaçlarını belirle. Stüdyonun uygunluğu onaylandığında rezervasyonun kesinleşir.</p></div></section>
+ <section class="bk-reservation-head"><div class="shell"><p class="bk-kicker">Çekim rezervasyonu</p><h1>Bir sonraki çekimin burada başlıyor</h1><p>Çekim türünü, tarihini ve teknik ihtiyaçlarını belirle. Stüdyonun uygunluğu onaylandığında rezervasyonun kesinleşir.</p></div></section>
  <section class="shell bk-section bk-reservation-section">
  ${draftNote('Ekipman ve fiyatlar örnek olarak gösterilir. Bu form üzerinden iletilen talep kesin rezervasyon değildir.')}
  <div class="bk-reservation-grid">
@@ -25,7 +25,7 @@ export default {
  <p class="bk-notice" id="bk-booking-status" role="status" aria-live="polite" hidden></p>
  </form><noscript><p class="bk-notice">Rezervasyon talebi oluşturmak için JavaScript gerekli.</p></noscript>
  <section class="bk-result" id="bk-booking-result" hidden tabindex="-1" aria-labelledby="bk-result-title">
- <div class="bk-result-icon" aria-hidden="true">✓</div><h3 id="bk-result-title">Çekim talebin alındı.</h3><p id="bk-result-text">Rezervasyonun henüz onaylanmadı. Talep numaranı sakla.</p><p class="bk-reference"><span id="bk-result-label">Talep numarası</span> <strong id="bk-reference"></strong></p><pre id="bk-local-summary" class="bk-local-summary" hidden></pre><p id="bk-confirm-total"></p>
+ <div class="bk-result-icon" aria-hidden="true">✓</div><h3 id="bk-result-title">Çekim talebin alındı</h3><p id="bk-result-text">Rezervasyonun henüz onaylanmadı. Talep numaranı sakla.</p><p class="bk-reference"><span id="bk-result-label">Talep numarası</span> <strong id="bk-reference"></strong></p><pre id="bk-local-summary" class="bk-local-summary" hidden></pre><p id="bk-confirm-total"></p>
  <div class="bk-actions"><button class="bk-btn" id="bk-copy-reference" type="button">Talep numarasını kopyala</button><a class="bk-text-button" href="/">Ana sayfaya dön →</a></div><p id="bk-copy-status" role="status"></p></section></section>
  </div>
  <div>${quoteSummary({booking:true})}

@@ -3,7 +3,7 @@ export default servicePage({
   path:'/youtube-studyosu/',
   title:'Kartal Kiralık YouTube Stüdyosu',
   description:'Kartal’da YouTube video çekimin için stüdyo, kamera, mikrofon ve ışık seçeneklerini keşfet. Saatlik kiralama ve çekim planı oluştur.',
-  h1:'YouTube stüdyosu. İçeriğin, profesyonel kadraja taşınsın.',
+  h1:'YouTube stüdyosu. İçeriğin, profesyonel kadraja taşınsın',
   lead:'Fikrini güçlü bir görüntüye dönüştür. Kamera önü anlatımlarından çok kameralı video serilerine kadar ihtiyaç duyduğun çekim ortamını planla.',
   eyebrow:'YouTube stüdyosu · Kartal',
   image:'/assets/studio-blue.webp',
@@ -38,5 +38,5 @@ export default servicePage({
     ['Kurgu ücrete dahil mi?','Ham kayıt ve kurgu farklı üretim aşamalarıdır. Paket seçerken temel video kurgu veya kısa video ek hizmetini ayrıca değerlendirebilirsin.']
   ]},
   related:['/podcast-studyosu/','/green-screen-studyosu/','/kurumsal-video/'],
-  cta:{title:'Bir sonraki videonu şimdiden planla.',description:'Kanal formatını, kişi ve kamera sayını belirle; uygun süre ve ekipmanla bir çekim talebi oluştur.'}
+  cta:{title:'Bir sonraki videonu şimdiden planla',description:'Kanal formatını, kişi ve kamera sayını belirle; uygun süre ve ekipmanla bir çekim talebi oluştur.'}
 });

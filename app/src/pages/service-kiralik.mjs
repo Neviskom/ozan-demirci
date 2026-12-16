@@ -3,7 +3,7 @@ export default servicePage({
   path:'/kiralik-cekim-studyosu/',
   title:'Kartal Saatlik ve Günlük Çekim Stüdyosu',
   description:'Kartal kiralık çekim stüdyosu: saatlik, yarım gün ve günlük çekim planı, ekipman seçimleri ve stüdyo kiralama fiyatlarını karşılaştır.',
-  h1:'Kiralık çekim stüdyosu. Setin hazır, planın senin.',
+  h1:'Kiralık çekim stüdyosu. Setin hazır, planın senin',
   lead:'İçerik ajansları, kreatif ekipler ve bağımsız üreticiler için doğru alanı ve ihtiyacına göre ekipman içeren bir kiralama planını seç.',
   eyebrow:'Stüdyo kiralama · Kartal',service:'other',
   image:'/assets/studio-blue.webp',alt:'Kamera, ışık ve set dekoru bulunduran kiralık çekim stüdyosu konsepti',
@@ -36,5 +36,5 @@ export default servicePage({
     ['Stüdyoyu çekimden önce görebilir miyim?','Sitedeki panoramik tur, konsept stüdyo alanını incelemeni sağlar. Gerçek mekân ziyareti koşulları ve müsaitlik işletmeyle ayrıca teyit edilmelidir.']
   ]},
   related:['/youtube-studyosu/','/podcast-studyosu/','/green-screen-studyosu/'],
-  cta:{title:'Projene uygun stüdyo kiralama planını oluştur.',description:'Saat, kişi sayısı ve ekipman tercihlerini belirleyerek bütçeni hesapla ve rezervasyon talebini gönder.'}
+  cta:{title:'Projene uygun stüdyo kiralama planını oluştur',description:'Saat, kişi sayısı ve ekipman tercihlerini belirleyerek bütçeni hesapla ve rezervasyon talebini gönder.'}
 });

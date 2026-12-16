@@ -236,7 +236,7 @@
   function renderSuccess({preview,reference,summary,quote}){
     const title=$('#bk-result-title'),desc=$('#bk-result-text'),label=$('#bk-result-label'),ref=$('#bk-reference'),local=$('#bk-local-summary'),amount=$('#bk-confirm-total'),copy=$('#bk-copy-reference');
     result.classList.toggle('bk-local-result',preview);
-    title.textContent=preview?'Çekim planın hazır.':'Çekim talebin alındı.';
+    title.textContent=preview?'Çekim planın hazır':'Çekim talebin alındı';
     desc.textContent=preview?'Bu özet cihazında hazırlandı; stüdyoya bir talep gönderilmedi.':'Rezervasyonun henüz onaylanmadı. Talep numaranı sakla.';
     label.textContent=preview?'Plan durumu':'Talep numarası';
     ref.textContent=preview?'Yerel önizleme':reference;

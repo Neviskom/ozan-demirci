@@ -17,11 +17,11 @@ const icon=(name)=>'<svg class="home-icon" viewBox="0 0 24 24" fill="none" strok
  sliders:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="18" r="2" fill="currentColor"/>'
 }[name]||'')+'</svg>';
 const views=[
-{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
-{file:'studio-podcast',thumb:'studio-podcast-thumb',name:'Podcast stüdyosu',alt:'Ahşap duvar önünde podcast mikrofonları ve masa'},
-{file:'studio-green',thumb:'studio-green-thumb',name:'Green Screen',alt:'Yeşil fonlu sinema çekim alanı'},
-{file:'studio-makeup',thumb:'studio-makeup-thumb',name:'Hazırlık odası',alt:'Işıklı makyaj aynalarıyla hazırlık odası'},
-{file:'studio-lounge',thumb:'studio-lounge-thumb',name:'Dinlenme alanı',alt:'Koltuk ve aydınlatmalı raflarla dinlenme alanı'}
+{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',lead:'Fikrini',accent:'kadraja al',line1:'YouTube çekimleri için profesyonel',line2:'kamera, ses ve ışık bir arada',icon:'play',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
+{file:'studio-podcast',thumb:'studio-podcast-thumb',name:'Podcast stüdyosu',lead:'Sesine',accent:'sahne aç',line1:'Sohbetini güçlü ses ve çok kameralı',line2:'görüntüyle kayda al',icon:'mic',alt:'Ahşap duvar önünde podcast mikrofonları ve masa'},
+{file:'studio-green',thumb:'studio-green-thumb',name:'Green Screen',lead:'Hayaline',accent:'sınır koyma',line1:'Yeşil fonla dilediğin dünyayı yarat',line2:'Çekimine özgürce yön ver',icon:'screen',alt:'Yeşil fonlu sinema çekim alanı'},
+{file:'studio-makeup',thumb:'studio-makeup-thumb',name:'Hazırlık odası',lead:'Kadraja',accent:'hazır ol',line1:'Çekim öncesi son dokunuşların',line2:'için özel bir hazırlık alanı',icon:'sun',alt:'Işıklı makyaj aynalarıyla hazırlık odası'},
+{file:'studio-lounge',thumb:'studio-lounge-thumb',name:'Dinlenme alanı',lead:'Yeni fikirlere',accent:'yer aç',line1:'Çekimler arasında rahatla',line2:'Bir sonraki sahneni planla',icon:'layers',alt:'Koltuk ve aydınlatmalı raflarla dinlenme alanı'}
 ];
 const spots=[
 {x:26.1,y:46.0,name:'Profesyonel kamera',copy:'Çok kameralı çekim için kamera sistemlerini incele.',url:'/ekipmanlar/#ekipman-camera'},
@@ -59,8 +59,8 @@ const body=`
   <div class="home-hero-media">${views.map((v,i)=>`<img class="home-hero-frame${i===0?' is-active':''}" data-home-frame="${i}" src="/assets/${v.file}.webp" alt="${v.alt}" ${i===0?'fetchpriority="high" loading="eager"':'loading="lazy" aria-hidden="true"'} decoding="async">`).join('')}</div>
   <div class="home-hero-shade" aria-hidden="true"></div>
   <div class="home-hero-inner">
-    <h1>Stüdyoyu <em>keşfet.</em></h1>
-    <p>YouTube çekimleri ve podcast kayıtları için<br>kiralanabilir, profesyonel stüdyo alanı.</p>
+    <h1><span data-copy-lead>${views[0].lead}</span> <em data-copy-accent>${views[0].accent}</em></h1>
+    <p><span data-copy-line1>${views[0].line1}</span><br><span data-copy-line2>${views[0].line2}</span></p>
   </div>
   <div class="home-hotspots" aria-label="Stüdyo ekipmanı keşif noktaları">
     ${spots.map((s,i)=>`<button class="home-hotspot" type="button" data-home-spot="${i}" aria-label="${s.name}" aria-expanded="false" aria-controls="home-spot-info" data-spot-title="${s.name}" data-spot-copy="${s.copy}" data-spot-url="${s.url}" style="--x:${s.x}%;--y:${s.y}%"></button>`).join('')}
@@ -72,11 +72,11 @@ const body=`
 <section class="home-thumb-area" aria-label="Stüdyo fotoğrafları">
   <div class="shell home-thumb-row">
     <button type="button" class="home-gallery-control" data-home-step="-1" aria-label="Önceki stüdyo görünümü">‹</button>
-    <div class="home-thumb-track" aria-label="Stüdyo görünümleri">${views.map((v,i)=>`<button type="button" class="home-thumb${i===0?' is-active':''}" data-home-thumb="${i}" data-home-label="${v.name}" aria-label="${v.name} görünümünü seç" aria-pressed="${i===0}"><img src="/assets/${v.thumb}.webp" width="400" height="197" alt="${v.alt}"></button>`).join('')}</div>
+    <div class="home-thumb-track" aria-label="Stüdyo görünümleri">${views.map((v,i)=>`<button type="button" class="home-thumb${i===0?' is-active':''}" data-home-thumb="${i}" data-home-label="${v.name}" data-slogan-lead="${v.lead}" data-slogan-accent="${v.accent}" data-slogan-line1="${v.line1}" data-slogan-line2="${v.line2}" aria-label="${v.name} görünümünü seç" aria-pressed="${i===0}"><span class="home-thumb-visual"><img src="/assets/${v.thumb}.webp" width="400" height="197" alt=""><span class="home-thumb-caption">${icon(v.icon)}<span>${v.name}</span></span><span class="home-thumb-selected" aria-hidden="true">✓</span></span></button>`).join('')}</div>
     <button type="button" class="home-gallery-control" data-home-step="1" aria-label="Sonraki stüdyo görünümü">›</button>
   </div>
   <div class="home-booking-bar">
-    <h2>Çekim stüdyosunu şimdi <em>kirala.</em></h2><span class="home-strip-divider" aria-hidden="true"></span>
+    <h2>Çekimini <em>hayata geçir</em></h2><span class="home-strip-divider" aria-hidden="true"></span>
     <ul aria-label="Çekim seçenekleri"><li>${icon('video')} YouTube Çekimi</li><li>${icon('mic')} Podcast Kaydı</li><li>${icon('sliders')} Ekipman Dahil</li></ul>
     <a class="home-blue-button" href="/rezervasyon/">${icon('calendar')} Rezervasyon Yap <span aria-hidden="true">→</span></a>
   </div>
