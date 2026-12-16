@@ -49,3 +49,14 @@ Gerçek yayın:
 - Gerçek Node dağıtımında NODE_ENV=production ile **release/** dizininden çalıştır; kök statik demo veya app/ önizleme üzerinden değil.
 - Yayın öncesi HTTPS, 200/404/308, robots.txt ve sitemap.xml, canonical ve OG URL, gerçek içerik, web ve mobil tarayıcı, hatalı/başarılı talep, admin yetkisi ve form kayıt kontrolü. Test talebini belirgin şekilde işaretle ve işletme sürecine göre temizle.
 - Yayın sonrasında Search Console'a doğrulanmış alan adı ile sitemap gönder, indeksleme/404 ve Core Web Vitals izle. Canlı alan adı, sunucu ve gerçek veriler henüz onaylanmadığından canlı Google ölçümü veya sıralama garantisi verilmemiştir.
+
+
+## Ek denetim: yönetim paneli ve ödeme
+
+- Aynı geliştirme dalında `app/admin/` eklendi. Filom/Comducom yönetim yaklaşımı bağımsız Node altyapısına uyarlandı; ortak veritabanına veya diğer sitelere müdahale edilmedi.
+- Canlıda statik Pages yerine kalıcı DATA_DIR ile Node + HTTPS gerekir. `/admin`, `/api/admin/*` güçlü benzersiz yönetici parolasıyla korunur; yönetim ve özel ödeme sayfasında noindex/no-store. `ADMIN_PASSWORD` boşsa panel kapalıdır. Canlı sırrı Git'e konmamalı.
+- Sayfa metin/görsel/SEO, ortak menü, medya, fiyat/ekipman taslağı, rezervasyon onayı, ödeme ayarı, yayın ve revizyon işlemlerini doğrula. Son 200 talep panelde görünür; tüm kayıtlar özel ledger'da saklanır.
+- Mevcut 29 rota düzenlenir. Yeni blog/sayfa rotası bu sürümde kaynak kodla eklenir. İrtibat detayları ve yasal içerik gerçek işletme onayı gerektirir.
+- Onaylı rezervasyondan önce ödeme istenmez. Örnek IBAN geçersizdir. Katalog demo veya yayın paketi onaysız ise kart/havale kapalı. Kart sağlayıcı adapter sözleşmesi `app/README.md` içindedir; gerçek sanal POS bağlantısı, sandbox, webhook mutabakatı, iade ve işletme hesabı ayrıca doğrulanmalıdır. Ham kart bilgisi uygulamaya girilmez.
+- `npm run build`, `npm run check`, `npm run pages:check`, `npm test` komutlarını gerçek varlıklarla çalıştır; CMS ve ödeme testlerini incele. Özel verinin public dizininde bulunmadığını ve mevcut SEO/yayın kapısının çalıştığını yeniden kontrol et.
+- Ana dal, CNAME, canlı site, diğer projeler ve sağlayıcı hesapları bu değişiklik kapsamında değiştirilmez.

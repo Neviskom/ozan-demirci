@@ -111,6 +111,7 @@ if (existsSync(temp)) throw Error('Önce kalan release.tmp klasörünü kontrol 
 mkdirSync(temp);
 try {
   cpSync(resolve(root,'public'),resolve(temp,'public'),{recursive:true});
+  for(const dir of ['admin','src'])if(existsSync(resolve(root,dir)))cpSync(resolve(root,dir),resolve(temp,dir),{recursive:true});
   for (const file of ['server.mjs','quote.mjs','package.json','.env.example','.gitignore','README.md']) if(existsSync(resolve(root,file))) cpSync(resolve(root,file),resolve(temp,file));
   const runtimePackage=JSON.parse(readFileSync(resolve(temp,'package.json'),'utf8'));
   runtimePackage.scripts={start:'node server.mjs',check:'node --check server.mjs'};
@@ -143,7 +144,7 @@ try {
     writeFileSync(path,html);
   }
   if(!markers) throw Error('Yayın işletme alanı işaretçileri bulunamadı; şablonu güncelleyin.');
-  writeFileSync(resolve(temp,'public/robots.txt'),'User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: '+base+'/sitemap.xml\n');
+  writeFileSync(resolve(temp,'public/robots.txt'),'User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /odeme/\nSitemap: '+base+'/sitemap.xml\n');
   writeFileSync(resolve(temp,'public/sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(indexable).map(page=>'<url><loc>'+esc(base+page.path)+'</loc></url>').join('\n')+'\n</urlset>\n');
   writeFileSync(resolve(temp,'.release-approved'),'verified-release\n');
   renameSync(temp,target);
@@ -152,3 +153,4 @@ try {
   throw error;
 }
 console.log('Yayın adayı hazır: '+target+' — otomatik dağıtım yapılmadı.');
+

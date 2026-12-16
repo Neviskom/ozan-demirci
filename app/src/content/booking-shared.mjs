@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-export const catalog = JSON.parse(readFileSync(new URL('../../public/catalog.json', import.meta.url)));
+export const catalog = JSON.parse(process.env.STUDIO_CMS_CATALOG_JSON ?? readFileSync(new URL('../../public/catalog.json', import.meta.url),'utf8'));
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 export const money = value => new Intl.NumberFormat('tr-TR',{style:'currency',currency:catalog.currency,maximumFractionDigits:0}).format(value);
 export const draftNote = text => catalog.demo ? `<p class="bk-demo"><span aria-hidden="true">◌</span> ${esc(text)}</p>` : '';
@@ -36,8 +36,8 @@ export function pageHero({kicker,title,description,image,alt,link='/rezervasyon/
 
 export function packageCards(){
  return `<div class="bk-packages" aria-label="Stüdyo kiralama paketleri">${catalog.packages.map((p,i)=>`<article class="bk-package ${i===1?'bk-package-highlight':''}" data-package-card="${esc(p.id)}">
- <img class="bk-package-photo" src="${esc(packageVisuals[i]??packageVisuals[0])}" alt="" width="640" height="360" loading="lazy" decoding="async"><div class="bk-package-top"><span class="bk-package-duration">${p.duration} saat</span><span class="bk-package-dot" aria-hidden="true"></span></div>
- <h3>${esc(p.name)}</h3><p class="bk-package-description">${esc(packageUseCases[p.id]??p.description)}</p>
+ <img class="bk-package-photo" src="${esc(p.photo?'/'+p.photo:packageVisuals[i]??packageVisuals[0])}" alt="" width="640" height="360" loading="lazy" decoding="async"><div class="bk-package-top"><span class="bk-package-duration">${p.duration} saat</span><span class="bk-package-dot" aria-hidden="true"></span></div>
+ <h3>${esc(p.name)}</h3><p class="bk-package-description">${esc(process.env.STUDIO_CMS_CATALOG_JSON?p.description:packageUseCases[p.id]??p.description)}</p>
  <p class="bk-rate"><strong>${money(p.hourlyRate*p.duration)}</strong><small>/ ${p.duration} saat</small></p>
  <p class="bk-package-unit">${money(p.hourlyRate)} / saat</p>
  <ul class="bk-checks">${p.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -53,7 +53,7 @@ export function quoteControls({ compact=false }={}){
  <label class="bk-field">Kiralama paketi <select id="bk-package-select" name="packageId">${catalog.packages.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.hourlyRate)}/saat</option>`).join('')}</select></label>
  <label class="bk-field">Çekim süresi <select id="bk-duration-select" name="duration">${durations.map(d=>`<option value="${d}"${d===p.duration?' selected':''}>${d} saat</option>`).join('')}</select></label></div>
  <h3 class="bk-addon-heading">Ek ekipman ve hizmetler</h3>
- <div class="bk-addon-list">${catalog.addons.map(a=>`<div class="bk-addon" data-addon-row="${esc(a.id)}"><img class="bk-addon-photo" src="${esc(addonVisual[a.id]?.image??'/assets/studio-blue.webp')}" alt="" width="100" height="100" loading="lazy" decoding="async"><div class="bk-addon-text"><label for="bk-addon-${esc(a.id)}">${esc(a.name)}</label><small>${esc(a.description)}</small><strong class="bk-addon-price">${money(a.price)}<small>${priceUnit(a)}</small></strong><small data-addon-note class="bk-addon-note">En fazla ${availability(a,p)} adet</small></div><div class="bk-stepper"><button type="button" class="bk-step" data-step="-1" aria-label="${esc(a.name)} azalt">−</button><input id="bk-addon-${esc(a.id)}" data-addon-qty="${esc(a.id)}" type="number" min="0" max="${availability(a,p)}" step="1" value="0" inputmode="numeric" aria-label="${esc(a.name)} adedi"><button type="button" class="bk-step" data-step="1" aria-label="${esc(a.name)} artır">+</button></div></div>`).join('')}</div>
+ <div class="bk-addon-list">${catalog.addons.map(a=>`<div class="bk-addon" data-addon-row="${esc(a.id)}"><img class="bk-addon-photo" src="${esc(a.photo?'/'+a.photo:addonVisual[a.id]?.image??'/assets/studio-blue.webp')}" alt="" width="100" height="100" loading="lazy" decoding="async"><div class="bk-addon-text"><label for="bk-addon-${esc(a.id)}">${esc(a.name)}</label><small>${esc(a.description)}</small><strong class="bk-addon-price">${money(a.price)}<small>${priceUnit(a)}</small></strong><small data-addon-note class="bk-addon-note">En fazla ${availability(a,p)} adet</small></div><div class="bk-stepper"><button type="button" class="bk-step" data-step="-1" aria-label="${esc(a.name)} azalt">−</button><input id="bk-addon-${esc(a.id)}" data-addon-qty="${esc(a.id)}" type="number" min="0" max="${availability(a,p)}" step="1" value="0" inputmode="numeric" aria-label="${esc(a.name)} adedi"><button type="button" class="bk-step" data-step="1" aria-label="${esc(a.name)} artır">+</button></div></div>`).join('')}</div>
  <button class="bk-text-button" type="button" id="bk-reset">Ek hizmetleri sıfırla</button>
  </section>`;
 }
@@ -68,3 +68,4 @@ export function quoteSummary({booking=false}={}){
  ${booking?`<a class="bk-text-button bk-summary-edit" href="#bk-config-title">Paket ve ekipman seçimini düzenle →</a>`:`<a class="bk-btn bk-summary-next" href="/rezervasyon/">Rezervasyona geç <span aria-hidden="true">↗</span></a><p class="bk-summary-caption">Talep aşamasında ödeme alınmaz.</p>`}
  </aside>`;
 }
+

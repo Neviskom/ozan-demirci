@@ -12,7 +12,7 @@ async function scan(dir){
   }
   return result;
 }
-const files=[join(root,'server.mjs'),join(root,'quote.mjs'),...await scan(join(root,'src')),...await scan(join(root,'scripts')),...await scan(join(root,'public')),...await scan(join(root,'tests'))];
+const files=[join(root,'server.mjs'),join(root,'quote.mjs'),...await scan(join(root,'admin')),...await scan(join(root,'src')),...await scan(join(root,'scripts')),...await scan(join(root,'public')),...await scan(join(root,'tests'))];
 let failed=0;
 for(const file of files){
   const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});
@@ -20,3 +20,4 @@ for(const file of files){
 }
 console.log(files.length+' JavaScript source files checked; '+failed+' errors.');
 process.exitCode=failed?1:0;
+

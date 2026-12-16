@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-const catalog=JSON.parse(readFileSync(new URL('../../public/catalog.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(process.env.STUDIO_CMS_CATALOG_JSON ?? readFileSync(new URL('../../public/catalog.json',import.meta.url),'utf8'));
 const fmt=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
 const icon=(name)=>'<svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({
  video:'<rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 9 4-2v10l-4-2"/>',
@@ -35,12 +35,13 @@ const studios=[
 {label:'Podcast Stüdyosu',href:'/podcast-studyosu/',file:'studio-podcast',icon:'mic',desc:'Podcast kayıtları, söyleşiler ve ses odaklı içerikler için.'},
 {label:'Green Screen',href:'/green-screen-studyosu/',file:'studio-green',icon:'screen',desc:'Arka planı dilediğin gibi değiştirebileceğin çekim alanı.'}
 ];
-const gear=[
+const defaultGear=[
 {id:'camera',label:'Profesyonel Kameralar',file:'equip-blue-camera',icon:'camera',desc:'Yüksek görüntü kalitesiyle çekim yap.'},
 {id:'audio',label:'Podcast Mikrofonları',file:'equip-blue-audio',icon:'mic',desc:'Net ve temiz ses kaydı al.'},
 {id:'lighting',label:'Stüdyo Işık Sistemleri',file:'equip-blue-light',icon:'sun',desc:'Profesyonel ışık kurulumuyla ideal görüntü elde et.'},
 {id:'acoustic',label:'Akustik Stüdyo',file:'equip-blue-acoustic',icon:'headphones',desc:'Daha temiz ses ve kontrollü kayıt ortamı.'}
 ];
+const gear=process.env.STUDIO_CMS_CATALOG_JSON?catalog.equipment.slice(0,4).map(e=>({id:e.id,label:e.name,photo:e.photo,icon:defaultGear.find(x=>x.id===e.id)?.icon||'camera',desc:e.description})):defaultGear;
 const planIcons=['clock','layers','calendar'];
 const steps=[
 ['calendar','1. Stüdyo Seç','İhtiyacına uygun stüdyoyu belirle.'],
@@ -118,7 +119,7 @@ const body=`
 </section>
 <section class="shell home-section" aria-labelledby="home-equipment">
   <header class="home-section-header"><h2 id="home-equipment">Profesyonel ekipmanlarla tam donanımlı <em>stüdyo</em></h2><p>Yüksek kaliteli çekim, ses ve ışık ekipmanlarıyla içerik üretimine hemen başla.</p></header>
-  <div class="home-equipment-grid">${gear.map(g=>`<a class="home-gear-card" href="/ekipmanlar/#ekipman-${g.id}"><img class="home-card-image" src="/assets/${g.file}.webp" alt="${g.label} konsept görseli" loading="lazy" decoding="async"><div class="home-card-body"><span class="home-icon-circle">${icon(g.icon)}</span><div><h3>${g.label}</h3><p>${g.desc}</p></div></div></a>`).join('')}</div>
+  <div class="home-equipment-grid">${gear.map(g=>`<a class="home-gear-card" href="/ekipmanlar/#ekipman-${g.id}"><img class="home-card-image" src="${g.photo?'/'+g.photo:'/assets/'+g.file+'.webp'}" alt="${g.label} konsept görseli" loading="lazy" decoding="async"><div class="home-card-body"><span class="home-icon-circle">${icon(g.icon)}</span><div><h3>${g.label}</h3><p>${g.desc}</p></div></div></a>`).join('')}</div>
 </section>
 <section class="shell home-section home-packages" aria-labelledby="home-pricing">
   <header class="home-section-header"><h2 id="home-pricing">Kiralama paketleri</h2><p>İhtiyacına göre esnek kiralama seçenekleri.</p></header>
@@ -137,3 +138,4 @@ const body=`
 </section>
 </div>`;
 export default {path:'/',title:'Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal',description:'Kartal’da kiralık YouTube, podcast ve Green Screen stüdyosu. Çekim alanlarını keşfet, ekipman ve paketini seç, rezervasyon talebini oluştur.',image:'/assets/reference-hero.webp',body,styles:['/tour.css','/home.css'],scripts:['/home.js']};
+

@@ -1,5 +1,8 @@
 import http from 'node:http';
 import { calculateQuote } from './quote.mjs';
+import {createCms,CmsError} from './admin/cms.mjs';
+import {adminHTML} from './admin/shell.mjs';
+import {approveBooking,checkoutHTML,paymentAvailability,startPayment,verifyPaymentWebhook} from './admin/payments.mjs';
 import { isIP } from 'node:net';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import {
@@ -36,6 +39,7 @@ mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
 const realDataDir = realpathSync(DATA_DIR);
 if (inDir(realDataDir, PUBLIC_ROOT)) throw new Error('DATA_DIR must resolve outside the public directory');
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error('Invalid PORT');
+const cms=createCms({root:ROOT,publicRoot:PUBLIC_ROOT,dataDir:realDataDir,releaseApproved:RELEASE_APPROVED});
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -122,7 +126,7 @@ function validateBooking(object) {
   if (object.consent !== true) fail('Talep için kişisel verilerinizin işlenmesine ilişkin onay gerekir.');
   if (stringField(object, 'website', 0, 300, 'Talep')) fail('Talep doğrulanamadı.');
   let quote;
-  try { quote = calculateQuote(CATALOG, {packageId:object.packageId,duration,addons:object.addons,catalogVersion:object.catalogVersion}); }
+  try { quote = calculateQuote(cms.catalog(), {packageId:object.packageId,duration,addons:object.addons,catalogVersion:object.catalogVersion}); }
   catch (err) { fail(err.message); }
   return {
     service, duration, date, time, name, email, phone, notes, quote,
@@ -162,9 +166,9 @@ const rateSweep = setInterval(() => {
 }, 60000);
 rateSweep.unref();
 
-async function readBody(req) {
+async function readBody(req,limit=BODY_LIMIT) {
   const length = Number(req.headers['content-length'] ?? '0');
-  if (Number.isFinite(length) && length > BODY_LIMIT) {
+  if (Number.isFinite(length) && length > limit) {
     req.resume();
     throw new RangeError('Body limit exceeded');
   }
@@ -175,7 +179,7 @@ async function readBody(req) {
     let overflow = false;
     req.on('data', chunk => {
       size += chunk.length;
-      if (size > BODY_LIMIT) {
+      if (size > limit) {
         overflow = true;
         chunks.length = 0;
       } else if (!overflow) chunks.push(chunk);
@@ -238,29 +242,6 @@ function readRecords() {
   return { records, unreadable, total: lines.length };
 }
 
-function adminPage(response, headOnly) {
-  const { records, unreadable, total = 0 } = readRecords();
-  const renderTime = iso => {
-    try { return new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)); }
-    catch { return '—'; }
-  };
-  const rows = records.map(record => `<tr>
-    <td><strong>${escapeHtml(record.reference)}</strong><br><small>${escapeHtml(renderTime(record.createdAt))}</small></td>
-    <td>${escapeHtml(SERVICE_LABELS[record.service] || record.service)}<br><small>${escapeHtml(record.duration)} saat</small>${record.quote ? '<br><strong>'+escapeHtml(record.quote.packageName)+'</strong><br><small>'+escapeHtml(record.quote.demo?'Örnek toplam: ':'Tahmini toplam: ')+escapeHtml(new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(record.quote.total))+'</small><br><small>'+escapeHtml(record.quote.addons.map(a=>a.quantity+' × '+a.name).join(', '))+'</small>' : ''}</td>
-    <td>${escapeHtml(record.date)} · ${escapeHtml(record.time)}<br><small>İstanbul saati</small></td>
-    <td>${escapeHtml(record.name)}<br>${escapeHtml(record.email)}<br>${escapeHtml(record.phone)}</td>
-    <td class="notes">${escapeHtml(record.notes || '—')}</td><td>Onay bekliyor</td></tr>`).join('');
-  const body = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Çekim Talepleri | Stüdyo Yönetimi</title>
-  <style>:root{color-scheme:light;font-family:system-ui,sans-serif;color:#10263f;background:#eef6ff}body{max-width:1300px;margin:auto;padding:28px}h1{font-size:32px;margin:0}.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.muted{color:#52667d}a{color:#1162c6}table{min-width:900px;width:100%;border-collapse:collapse;background:white}th,td{border-bottom:1px solid #dce7f4;text-align:left;padding:14px;vertical-align:top;overflow-wrap:anywhere}th{background:#142c46;color:white;font-size:13px}.notes{max-width:300px;white-space:pre-wrap;line-height:1.4}.table{overflow:auto;border:1px solid #dce7f4;border-radius:14px}small{color:#52667d}td:last-child{color:#1e5ea8;font-weight:600}a:focus-visible{outline:2px solid #1162c6}</style></head>
-  <body><header class="header"><div><h1>Çekim talepleri</h1><p class="muted">Toplam ${total} talep · Son 200 kayıt · Saat dilimi: Europe/Istanbul</p></div><a href="/admin">Yenile</a></header>
-  <p>Bu ekran çekim taleplerini listeler; takvim uygunluğu ve rezervasyon onayı içermez. Müşterilerle iletişime geçerek çekim koşullarını netleştirin.</p>
-  ${unreadable ? `<p>Uyarı: ${unreadable} kayıt okunamadı. Veri dosyasını denetleyin.</p>` : ''}
-  ${records.length ? `<div class="table" role="region" tabindex="0" aria-label="Çekim talepleri tablosu"><table><thead><tr><th>Referans</th><th>Çekim türü</th><th>Talep edilen tarih</th><th>İletişim</th><th>Not</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p>Henüz çekim talebi yok.</p>'}
-  <p class="muted">Bu ekran kişisel veriler içerir. Kayıtları yalnızca talep yönetimi için kullanın.</p></body></html>`;
-  response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive' });
-  response.end(headOnly ? undefined : body);
-}
-
 function staticFile(candidate) {
   if (!inDir(candidate, PUBLIC_ROOT) || !existsSync(candidate)) return null;
   const actual = realpathSync(candidate);
@@ -274,6 +255,16 @@ function staticFile(candidate) {
 
 function sendStatic(file, req, res, status = 200) {
   const { actual, stat, extension } = file;
+  if (extension==='.html') {
+    const local=actual.slice(PUBLIC_ROOT.length).split(sep).join('/');
+    const page=local==='/404.html'?local:local.replace(/index\.html$/,'');
+    if(cms.routeMap.has(page)&&cms.hasChanges(page)){
+      const body=cms.render(page);
+      if(status!==200)res.setHeader('X-Robots-Tag','noindex, nofollow');
+      res.writeHead(status,{'Content-Type':MIME['.html'],'Content-Length':Buffer.byteLength(body),'Cache-Control':'no-cache'});
+      return res.end(req.method==='HEAD'?undefined:body);
+    }
+  }
   const cache = status !== 200 ? 'no-store' :
     ['.html', '.js', '.mjs', '.css', '.json', '.xml', '.txt'].includes(extension) ? 'no-cache' : 'public, max-age=86400';
   if (status !== 200) res.setHeader('X-Robots-Tag','noindex, nofollow');
@@ -325,6 +316,58 @@ function serveStatic(pathname, req, res) {
   return pageNotFound(req,res);
 }
 
+function sameOrigin(req) {
+  const origin=req.headers.origin;
+  if(!origin)return true;
+  try {const parsed=new URL(origin);return ['http:','https:'].includes(parsed.protocol)&&(process.env.PUBLIC_ORIGIN?parsed.origin===new URL(process.env.PUBLIC_ORIGIN).origin:parsed.host===req.headers.host);}catch{return false;}
+}
+async function parseJSON(req,limit=BODY_LIMIT){
+  if(!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type']||'')))throw new CmsError('JSON biçimli talep gerekiyor.',415);
+  let raw;try{raw=await readBody(req,limit)}catch(err){throw new CmsError('Talep okunamadı veya boyutu sınırı aştı.',err instanceof RangeError?413:400)}
+  try{return JSON.parse(raw)}catch{throw new CmsError('Geçersiz JSON.',400)}
+}
+function html(res,body,headOnly=false,status=200){
+  res.writeHead(status,{'Content-Type':MIME['.html'],'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','Content-Length':Buffer.byteLength(body)});
+  res.end(headOnly?undefined:body);
+}
+function privateAsset(req,res,name){
+  const file=resolve(ROOT,'admin',name);
+  if(!['admin.css','admin.js'].includes(name)||!existsSync(file))return plain(res,404,'Sayfa bulunamadı.');
+  const bytes=readFileSync(file);res.writeHead(200,{'Content-Type':MIME[extname(file)],'Cache-Control':'no-store','Content-Length':bytes.length,'X-Robots-Tag':'noindex,nofollow'});return res.end(req.method==='HEAD'?undefined:bytes);
+}
+const publicPaymentInfo=()=>{const p=paymentAvailability(cms);return {bank:p.bank,card:p.card,ready:p.ready,provider:p.provider}};
+function bookings(){
+ const result=readRecords(),ops=cms.appointments();return {...result,records:result.records.map(r=>({...r,appointment:ops[r.reference]||null}))};
+}
+async function adminRoute(req,res,pathname,ip){
+ if(!ADMIN_PASSWORD)return plain(res,404,'Sayfa bulunamadı.');
+ res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
+ if(adminBlocked(ip))return plain(res,429,'Bir süre sonra tekrar deneyin.',{'Retry-After':'300'});
+ if(!authenticated(req)){
+  if(!checkRate('admin:'+ip,8,ADMIN_WINDOW))return plain(res,429,'Bir süre sonra tekrar deneyin.',{'Retry-After':'300'});
+  return plain(res,401,'Yönetici girişi gerekli.',{'WWW-Authenticate':'Basic realm="Studio Admin", charset="UTF-8"'});
+ }
+ const q=new URL(req.url,'http://localhost').searchParams;
+ if(req.method==='GET'||req.method==='HEAD'){
+  if(pathname==='/admin'||pathname==='/admin/')return html(res,adminHTML(bookings()),req.method==='HEAD');
+  if(pathname==='/admin/admin.css'||pathname==='/admin/admin.js')return privateAsset(req,res,pathname.split('/').at(-1));
+  if(pathname==='/admin/preview'){const path=q.get('path')||'/';if(!cms.routeMap.has(path))throw new CmsError('Sayfa bulunamadı.',404);const preview=cms.preview(path).replace(/<head>/i,()=>'<head><base href="'+escapeHtml(path)+'">');return html(res,preview,req.method==='HEAD');}
+  if(pathname==='/api/admin/state')return json(res,200,{ok:true,csrf:cms.csrf,...cms.status(),pages:cms.manifest,media:cms.media(),bookings:bookings(),paymentAvailability:paymentAvailability(cms)});
+  if(pathname==='/api/admin/page')return json(res,200,{ok:true,...cms.info(q.get('path')||'/',q.get('mode')==='common'?'common':'page'),revision:cms.status().revision});
+  return error(res,404,'İşlem bulunamadı.');
+ }
+ if(req.method!=='POST')return error(res,405,'Yöntem desteklenmiyor.');
+ if(!sameOrigin(req)||!cms.sameToken(req.headers['x-csrf-token']))return error(res,403,'Oturum doğrulanamadı.');
+ if(!checkRate('admin-write:'+ip,160,ADMIN_WINDOW))return error(res,429,'Çok fazla yönetim işlemi.');
+ if(pathname==='/api/admin/command')return json(res,200,{ok:true,...cms.command(await parseJSON(req,2*1024*1024))});
+ if(pathname==='/api/admin/media')return json(res,201,{ok:true,...cms.upload(await parseJSON(req,8*1024*1024))});
+ if(pathname==='/api/admin/booking'){
+  const body=await parseJSON(req);if(body.revision!==cms.status().revision)throw new CmsError('Panel değişti, yeniden yükleyin.',409);
+  const record=readRecords().records.find(r=>r.reference===body.reference);
+  const appointment=approveBooking(cms,record,body.action);return json(res,200,{ok:true,appointment,revision:cms.status().revision});
+ }
+ return error(res,404,'İşlem bulunamadı.');
+}
 const server = http.createServer(async (req, res) => {
   secureHeaders(res);
   const ip = getRequestIP(req);
@@ -341,6 +384,29 @@ const server = http.createServer(async (req, res) => {
       if (req.method !== 'GET') return error(res, 405, 'Yöntem desteklenmiyor.', { Allow: 'GET' });
       return json(res, 200, { ok: true });
     }
+    if(pathname==='/admin'||pathname.startsWith('/admin/')||pathname.startsWith('/api/admin/'))return await adminRoute(req,res,pathname,ip);
+    if(pathname==='/catalog.json'&&['GET','HEAD'].includes(req.method)){
+      const data=JSON.stringify(cms.catalog());res.writeHead(200,{'Content-Type':MIME['.json'],'Content-Length':Buffer.byteLength(data),'Cache-Control':'no-cache'});return res.end(req.method==='HEAD'?undefined:data);
+    }
+    if(pathname.startsWith('/media/')){
+      if(!['GET','HEAD'].includes(req.method))return error(res,405,'Yöntem desteklenmiyor.');
+      const file=cms.mediaFile(pathname);if(!file)return pageNotFound(req,res);const stat=statSync(file);res.writeHead(200,{'Content-Type':MIME[extname(file)],'Content-Length':stat.size,'Cache-Control':'public, max-age=86400'});return req.method==='HEAD'?res.end():createReadStream(file).pipe(res);
+    }
+    if(pathname.startsWith('/odeme/')){
+      const token=pathname.slice('/odeme/'.length);
+      if(req.method==='GET'||req.method==='HEAD')return html(res,checkoutHTML(cms,token),req.method==='HEAD');
+      if(req.method!=='POST'||!sameOrigin(req))return error(res,403,'Ödeme talebi doğrulanamadı.');
+      if(!checkRate('checkout:'+ip,20,RATE_WINDOW))return error(res,429,'Çok fazla ödeme isteği.');
+      if(!/^application\/x-www-form-urlencoded(?:;|$)/i.test(String(req.headers['content-type']||'')))return error(res,415,'Form biçimi geçersiz.');
+      const body=await readBody(req,2048);const result=await startPayment(cms,token,new URLSearchParams(body).get('method'));
+      res.writeHead(303,{'Location':result.url,'Cache-Control':'no-store','X-Robots-Tag':'noindex,nofollow'});return res.end();
+    }
+    if(pathname==='/api/payment/webhook'){
+      if(req.method!=='POST')return error(res,405,'Yöntem desteklenmiyor.');
+      if(!checkRate('webhook:'+ip,160,RATE_WINDOW))return error(res,429,'Çok fazla istek.');
+      const body=await readBody(req,16384);return json(res,200,verifyPaymentWebhook(cms,body,req.headers));
+    }
+    if(pathname==='/api/payment/options'&&req.method==='GET')return json(res,200,publicPaymentInfo());
     if (pathname === '/api/booking') {
       if (req.method !== 'POST') return error(res, 405, 'Yöntem desteklenmiyor.', { Allow: 'POST' });
       if (!checkRate('booking:' + ip, 12, RATE_WINDOW)) return error(res, 429, 'Çok fazla talep gönderdiniz. Bir süre sonra tekrar deneyin.', { 'Retry-After': '900' });
@@ -375,19 +441,11 @@ const server = http.createServer(async (req, res) => {
       appendRequest(record);
       return json(res, 201, { ok: true, reference, quote:validated.quote });
     }
-    if (pathname === '/admin' || pathname === '/admin/') {
-      if (!ADMIN_PASSWORD) return plain(res, 404, 'Sayfa bulunamadı.');
-      if (!['GET', 'HEAD'].includes(req.method)) return plain(res, 405, 'Yöntem desteklenmiyor.', { Allow: 'GET, HEAD' });
-      if (adminBlocked(ip)) return plain(res, 429, 'Bir süre sonra tekrar deneyin.', { 'Retry-After': '300' });
-      if (!authenticated(req)) {
-        if (!checkRate('admin:' + ip, 8, ADMIN_WINDOW)) return plain(res, 429, 'Bir süre sonra tekrar deneyin.', { 'Retry-After': '300' });
-        return plain(res, 401, 'Yönetici girişi gerekli.', { 'WWW-Authenticate': 'Basic realm="Studio Admin", charset="UTF-8"' });
-      }
-      return adminPage(res, req.method === 'HEAD');
-    }
     if (pathname.startsWith('/api/')) return error(res, 404, 'İşlem bulunamadı.');
     return serveStatic(pathname, req, res);
   } catch (err) {
+    if(err instanceof CmsError&&!res.headersSent)return error(res,err.status,err.message);
+    if(err instanceof RangeError&&!res.headersSent)return error(res,413,'Talep çok büyük.');
     console.error('[studio] Request failed:', err?.code || err?.name || 'UnknownError');
     if (res.headersSent) return res.destroy();
     return error(res, 500, 'İşlem tamamlanamadı. Lütfen tekrar deneyin.');
@@ -401,3 +459,4 @@ server.listen(PORT, HOST, () => {
   console.log(`Stüdyo sunucusu: http://${HOST}:${PORT}`);
   if (!ADMIN_PASSWORD) console.log('Yönetici ekranı kapalı (ADMIN_PASSWORD tanımlı değil).');
 });
+
