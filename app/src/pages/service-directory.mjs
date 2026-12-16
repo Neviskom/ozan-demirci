@@ -2,8 +2,8 @@ import {serviceHero,serviceCards,services} from '../content/service-template.mjs
 const path='/studyo-hizmetleri/';
 const image='/assets/studio-blue.webp';
 const hero = serviceHero({
-  path,h1:'Her içeriğin kendine ait bir çekim alanı var',
-  lead:'Kamera önü anlatımından podcast sohbetine, green screen projelerinden kurumsal röportajlara kadar çekim amacına uygun hizmeti seç. Süre, ekipman ve teslim planını kendin oluştur.',
+  path,h1:'Kartal Stüdyo Hizmetleri',
+  lead:'YouTube, podcast, green screen, röportaj ve kurumsal video çekimleri için stüdyo seçeneklerini karşılaştır. Çekimin türüne uygun alan, süre ve ekipman planını oluştur.',
   eyebrow:'Stüdyo hizmetleri · Kartal',image,alt:'Çoklu kamera ve LED ışıklarla tasarlanmış çekim stüdyosu konsepti',
   primaryLabel:'Rezervasyon oluştur'
 });
@@ -15,13 +15,13 @@ export default {
     ${hero}
     <section class="shell svc-section">
       <div class="svc-directory-intro">
-        <div><p class="svc-overline">Çekim alanları</p><h2>Üretim formatını seç</h2></div>
-        <p>Konuşmacı sayısı, kamera açısı, ses kaydı, arka plan ve içerik süresi her projede farklıdır. İhtiyaçlarınıza uygun stüdyo hizmeti sayfasından çekim akışını inceleyin.</p>
+        <div><p class="svc-overline">Çekim alanları</p><h2>Çekim stüdyosu seçenekleri</h2></div>
+        <p>Her çekimin ihtiyaçları farklıdır. Video ve ses kayıt türlerine göre stüdyo sayfalarını incele; kamera, ışık, mikrofon ve kiralama planını karşılaştır.</p>
       </div>
       <div class="svc-directory-grid">${serviceCards(services)}</div>
     </section>
     <section class="svc-band"><div class="shell svc-section">
-      <div class="svc-heading"><div><p class="svc-overline">Kararını kolaylaştır</p><h2>Çekime başlamadan önce</h2></div><p>Projeni bir hizmet adıyla sınırlama. Doğru donanımı ve süreyi de planına ekle.</p></div>
+      <div class="svc-heading"><div><p class="svc-overline">Stüdyo kiralama</p><h2>Çekime başlamadan önce</h2></div><p>Projeni bir hizmet adıyla sınırlama. Doğru donanımı ve süreyi de planına ekle.</p></div>
       <div class="svc-use-grid">
         <article class="svc-use-card"><h3>Çekimin türünü belirle</h3><p>Video, podcast, sunum ve röportaj formatlarında ses, kadraj ve dekor tercihleri değişir. Birden fazla içerik üreteceksen kurulum değişikliklerini de hesapla.</p><a href="/studyo-turu/" class="svc-inline-link svc-use-link">Stüdyo turu <span aria-hidden="true">→</span></a></article>
         <article class="svc-use-card"><h3>Ekipmanını seç</h3><p>Kamera, mikrofon, ışık ve ek teknik destek seçeneklerini kontrol et. Gösterilen envanter konsept kataloğudur; kesin ekipman ve kapsam onay aşamasında teyit edilir.</p><a href="/ekipmanlar/" class="svc-inline-link svc-use-link">Ekipman kataloğu <span aria-hidden="true">→</span></a></article>
@@ -29,7 +29,7 @@ export default {
       </div>
     </div></section>
     <section class="shell svc-section">
-      <div class="svc-heading"><div><p class="svc-overline">Yerel çekim planı</p><h2>İstanbul Anadolu Yakası için</h2></div><p>Ekip buluşması, süre, ekipman taşıma ve adres teyidiyle ilgili detaylara göz at.</p></div>
+      <div class="svc-heading"><div><p class="svc-overline">Kartal ve çevresi</p><h2>İstanbul Anadolu Yakası için</h2></div><p>Ekip buluşması, süre, ekipman taşıma ve adres teyidiyle ilgili detaylara göz at.</p></div>
       <div class="svc-directory-links"><a href="/istanbul-anadolu-yakasi-studyosu/">Anadolu Yakası stüdyo planlama <span aria-hidden="true">↗</span></a><a href="/kiralik-cekim-studyosu/">Stüdyo kiralama rehberi <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="shell svc-section svc-faq"><div><p class="svc-overline">Stüdyo seçimi</p><h2>Hangi hizmet bana uygun?</h2><p>Çekiminin gereksinimlerine göre formatını seç ve zaman planını hazırla.</p><a class="svc-inline-link" href="/blog/">Çekim rehberleri <span aria-hidden="true">↗</span></a></div>

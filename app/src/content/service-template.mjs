@@ -24,7 +24,6 @@ export function serviceHero({h1,lead,image,alt,eyebrow,service,path,primaryLabel
     <div class="shell svc-hero-inner">
       <nav aria-label="Sayfa konumu" class="svc-breadcrumb"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span>${path === '/studyo-hizmetleri/' ? '' : '<a href="/studyo-hizmetleri/">Hizmetler</a><span aria-hidden="true">/</span>'}<span aria-current="page">${e(eyebrow)}</span></nav>
       <div class="svc-hero-copy">
-        <p class="svc-eyebrow"><span aria-hidden="true"></span> ${e(eyebrow)}</p>
         <h1 id="service-title">${e(h1)}</h1>
         <p class="svc-hero-lead">${e(lead)}</p>
         <div class="svc-action-row"><a class="button svc-primary" href="${e(primary)}">${e(primaryLabel)} <span aria-hidden="true">↗</span></a><a class="button svc-secondary" href="/studyo-turu/">Stüdyo turu <span aria-hidden="true">→</span></a></div>

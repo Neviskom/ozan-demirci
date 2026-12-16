@@ -10,10 +10,9 @@ export default {
       <nav class="tour-breadcrumb" aria-label="Sayfa konumu"><a href="/">Ana Sayfa</a><span aria-hidden="true">›</span><span aria-current="page">360° Stüdyo Turu</span></nav>
       <div class="tour-intro-layout">
         <div>
-          <p class="tour-overline"><span class="tour-live-dot"></span> STÜDYOYU YAKINDAN KEŞFET</p>
-          <h1>Her açıdan<br><span>ilham veren bir stüdyo</span></h1>
+          <h1>Stüdyoyu 360° keşfet</h1>
         </div>
-        <div class="tour-intro-copy"><p>İçeriğini üretmeye başlamadan önce sahneyi tanı. Kamerayı kendin yönlendir, kayıt ortamını incele ve çekimine uygun düzeni seç.</p><a href="/rezervasyon/" class="button tour-reserve">Çekimimi planla <span aria-hidden="true">↗</span></a></div>
+        <div class="tour-intro-copy"><p>Sanal turda çekim alanını dilediğin yönden incele. Kamera, ışık ve dekoru görerek kendi çekim planını oluştur.</p><a href="/rezervasyon/" class="button tour-reserve">Çekimimi planla <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 

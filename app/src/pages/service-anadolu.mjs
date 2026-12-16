@@ -3,26 +3,26 @@ export default servicePage({
   path:'/istanbul-anadolu-yakasi-studyosu/',
   title:'Anadolu Yakası Video ve Podcast Stüdyosu',
   description:'İstanbul Anadolu Yakası’nda Kartal bölgesinde video, YouTube ve podcast stüdyosu araştıran ekipler için çekim, ekipman ve ulaşım planlama rehberi.',
-  h1:'Anadolu Yakası’nda çekim. Planını Kartal’dan kur',
-  lead:'İstanbul’un Anadolu Yakası’nda bir video veya ses kaydı planlıyorsan ekip buluşması, ekipman, süre ve ulaşım detaylarını tek bir çekim planında değerlendir.',
+  h1:'Anadolu Yakası Çekim Stüdyosu',
+  lead:'Kartal bölgesinde video, YouTube veya podcast çekimi planlayan ekipler için stüdyo, teknik ekipman, ulaşım ve süre kararlarını birlikte değerlendir.',
   eyebrow:'İstanbul Anadolu Yakası · Kartal',service:'other',
   image:'/assets/studio-lounge.webp',alt:'Anadolu Yakası’nda planlanan modern kiralık çekim ve hazırlık alanı konsepti',
   facts:[['Planlanan bölge','Kartal / İstanbul'],['Hizmetler','Video ve podcast'],['Süre seçenekleri','Saatlik / günlük']],
-  intro:{title:'İstanbul’da çekim günü için bölge ve süre planı neden önemli?',paragraphs:[
-    'İstanbul Anadolu Yakası’nda stüdyo arayan içerik üreticileri, çekim kalitesinin yanı sıra ekibin buluşma ve ekipman taşıma süresini de değerlendirmelidir. Birden fazla kişinin aynı gün kamera önünde olacağı bir çekim, farklı ilçelerden gelen katılımcılar nedeniyle daha ayrıntılı bir zaman planı gerektirebilir. Kartal bölgesinde planlanan stüdyo hizmetleri için stüdyo türü, paket süresi ve ekipman tercihlerinin önceden belirlenmesi bu süreci kolaylaştırır.',
-    'Pendik, Maltepe, Kadıköy veya Tuzla gibi farklı ilçelerden gelecek ekip üyeleri için tek bir buluşma saati belirlemek işe yarar. Toplu taşıma veya araçla gelecek kişilerin gerçek adres onaylandıktan sonra kendi güzergâhlarını kontrol etmesi gerekir. Çekim günü kurulumdan önce kısa bir hazırlık zamanı oluşturmak daha güvenli bir takvim sağlar.',
-    'Video podcast, röportaj ve kamera önü anlatımlar farklı setler gerektirebilir. İstanbul’da stüdyo kiralamayı planlarken sadece en yakın alanı değil; teknik kapsamı, ekipman taşıma ihtiyacını, çekim süresini ve kayıt teslimini de karşılaştır. Stüdyo Kartal için gösterilen lokasyon ve donanım bilgileri proje taslağı kapsamında değerlendirilir; gerçek adres, erişim ve uygunluk onaylanmadan kesin yol tarifi verilmez.'
+  intro:{title:'İstanbul Anadolu Yakası stüdyo kiralama rehberi',paragraphs:[
+    'İstanbul Anadolu Yakası’nda kiralık çekim stüdyosu arayan ekipler, kayıt ortamının yanı sıra katılımcıların bir araya gelmesini ve ekipman taşıma zamanını da hesaba katmalı. Kartal bölgesinde bir YouTube videosu, podcast bölümü, yönetici konuşması veya röportaj hazırlarken konuk sayısını, kullanılacak seti, kurulum süresini ve teslim kapsamını belirle.',
+    'Maltepe, Pendik, Tuzla veya Kadıköy gibi farklı ilçelerden gelecek katılımcılar için çekim başlangıcından önce ortak bir buluşma saati belirlemek faydalıdır. Kesin bir adres ve erişim bilgisi olmadan ulaşım süresi vermek doğru olmaz. Açık adres teyit edildikten sonra herkesin güncel güzergâhını kontrol etmesi, ekipman taşımak veya park etmek için yeterli zamanı ayırması gerekir.',
+    'Stüdyo seçimini sadece konuma göre yapma. İki kişilik video podcast için mikrofon, yakın plan ve genel kadraj gereksinimi ile yeşil fon çekiminin ışık ve fon alanı farklıdır. Kendi donanımını taşıyacaksan kurulum ve giriş detaylarını sor. Örnek paketlerdeki ekipmanla kendi ihtiyaçlarını karşılaştır; gerçek mekân ve uygunluk bilgileri işletme tarafından teyit edildikten sonra çekim gününü kesinleştir.'
   ]},
-  context:{title:'Anadolu Yakası çekim günü kontrolü',description:'Birden fazla kişinin geleceği çekimlerde lojistik ve ekipman planını erkenden tamamla.',list:['Katılımcıların geldiği ilçeler ve buluşma saati','Gerçek adres onayı ve güncel güzergâh kontrolü','Taşınacak ekipman, çanta ve aksesuarlar','Kurulum, kayıt ve dönüş için toplam süre']},
-  formats:{title:'İstanbul’da farklı ekipler için çekim alternatifleri',description:'İhtiyacına uygun hizmeti seç; farklı ilçelerden gelenlerin zamanını da düşün.',cards:[
+  context:{title:'Anadolu Yakası çekim planı',description:'Birden fazla kişinin geleceği çekimlerde lojistik ve ekipman planını erkenden tamamla.',list:['Katılımcıların geldiği ilçeler ve buluşma saati','Gerçek adres onayı ve güncel güzergâh kontrolü','Taşınacak ekipman, çanta ve aksesuarlar','Kurulum, kayıt ve dönüş için toplam süre']},
+  formats:{title:'Anadolu Yakası’nda çekim türüne göre stüdyo seçimi',description:'İhtiyacına uygun hizmeti seç; farklı ilçelerden gelenlerin zamanını da düşün.',cards:[
     ['Bağımsız içerik üreticisi','Kısa YouTube videoları ve tek kişilik anlatımlar için saatlik planla başlamak, ihtiyacın olan kamera ve mikrofonu belirlemek faydalı olur.'],
     ['Ajans ve prodüksiyon ekibi','Birden fazla çekim, konuşmacı ve ekipman değişikliğinde yarım veya tam gün planı üzerinden ilerle. Kendi ekibinle kullanacağın donanımı önceden bildir.'],
     ['Konuklu kayıt ve toplantı sonrası içerik','Birden fazla katılımcılı podcast veya söyleşi için buluşma saatini, kısa ses kontrolünü ve kayıt sırasını birlikte planla.']
   ]},
-  setup:{title:'Teknik ihtiyaçlarını mekân seçmeden önce belirle',image:'/assets/studio-blue.webp',alt:'Ses, ışık ve kamera düzeniyle kiralık video stüdyosu konsepti',description:'Ekibin farklı ilçelerden geliyorsa hangi ekipmanı yanında taşıması gerektiğini önceden bilmesi önemlidir. Örnek paketlerdeki kamera, mikrofon, ışık ve operatör seçeneklerini değerlendirerek gereksiz taşıma ve kurulum süresini azaltabilecek bir plan yap.',items:[
+  setup:{title:'Ekip ve teknik ekipman hazırlığı',image:'/assets/studio-blue.webp',alt:'Ses, ışık ve kamera düzeniyle kiralık video stüdyosu konsepti',description:'Ekibin farklı ilçelerden geliyorsa hangi ekipmanı yanında taşıması gerektiğini önceden bilmesi önemlidir. Örnek paketlerdeki kamera, mikrofon, ışık ve operatör seçeneklerini değerlendirerek gereksiz taşıma ve kurulum süresini azaltabilecek bir plan yap.',items:[
     ['Video içerik','YouTube, röportaj ve marka çekimi'],['Sesli içerik','Podcast ve uzman sohbeti'],['Fon','Green screen veya dekor konsepti'],['Hazırlık','Kendi ekipmanın ve stüdyo ekipmanı için uyum kontrolü']
   ]},
-  workflow:{title:'Anadolu Yakası’ndaki çekim gününü planla',description:'Zamanı yalnızca kayıt süresine değil, hazırlık ve katılımcı organizasyonuna göre de değerlendir.',steps:[
+  workflow:{title:'İstanbul’da çekim günü organizasyonu',description:'Zamanı yalnızca kayıt süresine değil, hazırlık ve katılımcı organizasyonuna göre de değerlendir.',steps:[
     ['Hizmet türünü seç','Kayıt biçimini ve katılımcı sayısını belirle; uygun stüdyo sayfalarını karşılaştır.'],
     ['Ekipman planı hazırla','Hangi donanımın taşınacağı, hangisinin paketle seçileceği konusunda ekip içinde anlaş.'],
     ['Tarih ve süreyi belirle','Katılımcıların takvimini ortaklaştır; gecikme ve kurulum için zaman payı bırak.'],

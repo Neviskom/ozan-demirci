@@ -21,7 +21,7 @@ export function render(page) {
   const title = page.title.includes('Stüdyo Kartal') ? page.title : page.title+' | Stüdyo Kartal';
   const desc = esc(page.description);
   const image = page.image || '/assets/studio-blue.webp';
-  const styles = ['/style.css',...(page.styles||[])].map(f=>'<link rel="stylesheet" href="'+esc(f)+'">').join('');
+  const styles = ['/style.css',...(page.styles||[]),...(page.path==='/'?[]:['/inner.css'])].map(f=>'<link rel="stylesheet" href="'+esc(f)+'">').join('');
   const scripts = ['/site.js',...(page.scripts||[])].map(f=>'<script src="'+esc(f)+'" defer></script>').join('');
   const preload=page.path==='/'?'<link rel="preload" href="'+esc(image)+'" as="image" fetchpriority="high">':'';
   const head = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d7f0fb"><title>'+esc(title)+'</title><meta name="description" content="'+desc+'"><meta property="og:type" content="'+(page.type==='article'?'article':'website')+'"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Stüdyo Kartal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+desc+'"><meta property="og:image" content="'+esc(image)+'"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="preload" href="/assets/body-bold.woff" as="font" type="font/woff" crossorigin>'+preload+styles+scripts+'</head>';

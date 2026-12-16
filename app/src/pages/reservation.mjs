@@ -4,13 +4,14 @@ export default {
  description:'Kartal YouTube, podcast, green screen ve kurumsal video stüdyosu için çekim tarihini, paketini ve ekipmanlarını seçerek rezervasyon talebi oluştur.',
  image:'/assets/studio-blue.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="reservation">
- <section class="bk-reservation-head"><div class="shell"><p class="bk-kicker">Çekim rezervasyonu</p><h1>Bir sonraki çekimin burada başlıyor</h1><p>Çekim türünü, tarihini ve teknik ihtiyaçlarını belirle. Stüdyonun uygunluğu onaylandığında rezervasyonun kesinleşir.</p></div></section>
+ <section class="bk-reservation-head"><div class="shell"><h1>Stüdyo rezervasyonu</h1><p>Çekim türünü, süresini ve ekipmanını seç. Müsaitlik teyidinden sonra rezervasyonunu kesinleştir.</p></div></section>
  <section class="shell bk-section bk-reservation-section">
  ${draftNote('Ekipman ve fiyatlar örnek olarak gösterilir. Bu form üzerinden iletilen talep kesin rezervasyon değildir.')}
  <div class="bk-reservation-grid">
  <div class="bk-reservation-main">
  ${quoteControls({compact:true})}
- <section class="bk-form-panel" aria-labelledby="bk-form-title"><div class="bk-section-intro"><p class="bk-kicker">Rezervasyon bilgileri</p><h2 id="bk-form-title">Çekim detaylarını paylaş</h2><p>Tercih ettiğin çekim tarihini belirt. İletişim bilgileri yalnız talep sunucusu bağlıysa istenir. İsteğe bağlı olarak belirtilmeyen alanlar zorunludur.</p></div>
+ ${quoteSummary({booking:true})}
+ <section class="bk-form-panel" aria-labelledby="bk-form-title"><div class="bk-section-intro"><h2 id="bk-form-title">Çekim tarihini belirle</h2><p>Tarih ve saat tercihini seç. İletişim bilgilerini tamamladığında çekim talebin oluşturulur.</p></div>
  <p class="bk-notice" id="bk-form-mode" role="status" aria-live="polite">Talep bağlantısı kontrol ediliyor…</p>
  <form id="bk-reservation-form" action="/api/booking" method="post">
  <fieldset><legend>Çekim planı</legend><div class="bk-fields">
@@ -27,8 +28,6 @@ export default {
  <section class="bk-result" id="bk-booking-result" hidden tabindex="-1" aria-labelledby="bk-result-title">
  <div class="bk-result-icon" aria-hidden="true">✓</div><h3 id="bk-result-title">Çekim talebin alındı</h3><p id="bk-result-text">Rezervasyonun henüz onaylanmadı. Talep numaranı sakla.</p><p class="bk-reference"><span id="bk-result-label">Talep numarası</span> <strong id="bk-reference"></strong></p><pre id="bk-local-summary" class="bk-local-summary" hidden></pre><p id="bk-confirm-total"></p>
  <div class="bk-actions"><button class="bk-btn" id="bk-copy-reference" type="button">Talep numarasını kopyala</button><a class="bk-text-button" href="/">Ana sayfaya dön →</a></div><p id="bk-copy-status" role="status"></p></section></section>
- </div>
- <div>${quoteSummary({booking:true})}
  <div class="bk-steps"><h3>Talep sonrası ne olur?</h3>
  <ol><li><strong>Talebin kaydedilir</strong><p>Çekim bilgilerinle birlikte talep numarası oluşturulur.</p></li><li><strong>Uygunluk değerlendirilir</strong><p>Seçtiğin tarih, ekipman ve süre kontrol edilir.</p></li><li><strong>Rezervasyon teyidi</strong><p>Kesin kapsam, fiyat ve tarih karşılıklı olarak onaylandığında planın tamamlanır.</p></li></ol></div>
  </div></div><p class="bk-notice" id="bk-catalog-error" role="alert" hidden></p></section>

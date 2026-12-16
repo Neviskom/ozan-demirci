@@ -1,20 +1,20 @@
 import {posts, card, postPath} from '../content/blog-content.mjs';
 const featured=posts[0];
 const groups=[
- {id:'video-uretim',title:'Video çekimi ve prodüksiyon',intro:'Kamera açılarını, ışığı ve çekim alanını doğru planlayın.',filter:p=>['Video üretimi','Teknik rehber'].includes(p.category)},
- {id:'podcast-ses',title:'Podcast ve ses',intro:'Konuklarınızla anlaşılır ve dengeli bir kayıt oluşturun.',filter:p=>p.category==='Podcast ve ses'},
- {id:'kiralama-planlama',title:'Kiralama ve içerik planı',intro:'Bütçenizi, çekim sürenizi ve yayın formatını karşılaştırın.',filter:p=>['Stüdyo kiralama','İçerik planlama'].includes(p.category)}
+ {id:'video-uretim',title:'Video çekimi ve prodüksiyon',intro:'YouTube, green screen ve kurumsal video çekimlerinde kamera ve ışık planı oluşturun.',filter:p=>['Video üretimi','Teknik rehber'].includes(p.category)},
+ {id:'podcast-ses',title:'Podcast ve ses',intro:'Podcast mikrofonlarını seçin, konuşmacıları ayrı kaydedin ve yankıyı kontrol edin.',filter:p=>p.category==='Podcast ve ses'},
+ {id:'kiralama-planlama',title:'Kiralama ve içerik planı',intro:'Kiralama bedelini hesaplayın, çekim gününe hazırlanın ve dikey içeriklerinizi planlayın.',filter:p=>['Stüdyo kiralama','İçerik planlama'].includes(p.category)}
 ];
 
 export default {
  path:'/blog/',
  title:'Çekim ve Stüdyo Rehberi | Stüdyo Kartal Blog',
- description:'YouTube, podcast, çok kameralı çekim, green screen, ekipman, ses ve stüdyo kiralama üzerine orijinal ve uygulanabilir çekim rehberlerini keşfedin.',
+ description:'YouTube ve podcast çekimi, yeşil ekran, stüdyo kiralama, kamera, ses ve ışık kurulumu için 10 pratik rehber. Çekim planınızı hazırlayın.',
  image:'/assets/studio-blue.webp',
  styles:['/blog.css'],
  body:`<div class="blog-index-top"><div class="shell blog-breadcrumb"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></div>
- <div class="shell blog-index-intro"><div><span class="blog-index-eyebrow">STÜDYO KARTAL BLOG</span><h1>Çekim ve stüdyo<br>rehberi</h1></div>
- <p>Kamera karşısına geçmeden önce bilmeniz gerekenler. YouTube, podcast, ışık, ses ve prodüksiyon hakkında uygulanabilir rehberler.</p></div>
+ <div class="shell blog-index-intro"><div><span class="blog-index-eyebrow">STÜDYO KARTAL BLOG</span><h1>Çekim ve stüdyo rehberi</h1></div>
+ <p>YouTube ve podcast çekimlerine hazırlanın. Kamera açıları, anlaşılır ses, ışık düzeni, stüdyo kiralama ve içerik üretimi hakkında pratik rehberleri keşfedin.</p></div>
  <div class="shell"><nav class="blog-category-nav" aria-label="Blog kategorileri"><a href="#one-cikan">Öne çıkan</a>${groups.map(g=>`<a href="#${g.id}">${g.title}</a>`).join('')}</nav></div></div>
  <div class="shell blog-index-body">
  <section class="blog-featured" id="one-cikan"><img src="/assets/${featured.image}" alt="${featured.alt}" width="1440" height="810" fetchpriority="high"><div class="blog-featured-content"><div class="blog-featured-tag">Öne çıkan rehber · ${featured.minutes} dk</div><h2><a href="${postPath(featured.slug)}">${featured.title}</a></h2><p>${featured.meta}</p><a class="blog-featured-link" href="${postPath(featured.slug)}">Rehberi okuyun <span aria-hidden="true">↗</span></a></div></section>

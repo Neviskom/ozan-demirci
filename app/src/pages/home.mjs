@@ -17,7 +17,7 @@ const icon=(name)=>'<svg class="home-icon" viewBox="0 0 24 24" fill="none" strok
  sliders:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="18" r="2" fill="currentColor"/>'
 }[name]||'')+'</svg>';
 const views=[
-{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',headline:'Kayıt başlasın',line1:'Kartal’da YouTube ve podcast çekimleri için',line2:'profesyonel stüdyo kiralama',icon:'play',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
+{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',headline:'Kayıt başlasın',line1:'Kartal’da YouTube ve podcast için',line2:'profesyonel çekim stüdyosu',icon:'play',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
 {file:'studio-podcast',thumb:'studio-podcast-thumb',name:'Podcast stüdyosu',headline:'Sohbetin kayda değer',line1:'Söyleşi, podcast ve röportajlar için',line2:'profesyonel ses ve görüntü altyapısı',icon:'mic',alt:'Ahşap duvar önünde podcast mikrofonları ve masa'},
 {file:'studio-green',thumb:'studio-green-thumb',name:'Green Screen',headline:'Sahneni sen tasarla',line1:'Yeşil fon ve kontrollü ışıkla',line2:'dilediğin arka planı oluştur',icon:'screen',alt:'Yeşil fonlu sinema çekim alanı'},
 {file:'studio-makeup',thumb:'studio-makeup-thumb',name:'Hazırlık odası',headline:'Son dokunuşlar',line1:'Çekim öncesi makyaj, kostüm ve',line2:'hazırlık için özel alan',icon:'sun',alt:'Işıklı makyaj aynalarıyla hazırlık odası'},
@@ -110,4 +110,4 @@ const body=`
  <div class="home-faq"><h2>Sıkça <em>Sorulan</em> Sorular</h2><div class="home-faq-list">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>
 </section>
 </div>`;
-export default {path:'/',title:'Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal',description:'İstanbul Kartal’da YouTube, podcast ve Green Screen çekimleri için kiralık stüdyo. Setleri keşfet, ekipmanlarını seç, çekim paketini planla ve rezervasyon talebi oluştur.',image:'/assets/reference-hero.webp',body,styles:['/home.css'],scripts:['/home.js']};
+export default {path:'/',title:'Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal',description:'Kartal’da kiralık YouTube, podcast ve Green Screen stüdyosu. Çekim alanlarını keşfet, ekipman ve paketini seç, rezervasyon talebini oluştur.',image:'/assets/reference-hero.webp',body,styles:['/home.css'],scripts:['/home.js']};

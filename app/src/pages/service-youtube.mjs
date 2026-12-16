@@ -3,28 +3,28 @@ export default servicePage({
   path:'/youtube-studyosu/',
   title:'Kartal Kiralık YouTube Stüdyosu',
   description:'Kartal’da YouTube video çekimin için stüdyo, kamera, mikrofon ve ışık seçeneklerini keşfet. Saatlik kiralama ve çekim planı oluştur.',
-  h1:'YouTube stüdyosu. İçeriğin, profesyonel kadraja taşınsın',
-  lead:'Fikrini güçlü bir görüntüye dönüştür. Kamera önü anlatımlarından çok kameralı video serilerine kadar ihtiyaç duyduğun çekim ortamını planla.',
+  h1:'Kartal YouTube Çekim Stüdyosu',
+  lead:'Kanal videoları, ürün incelemeleri, eğitim serileri ve YouTube Shorts için stüdyo kiralama seçeneklerini incele. Kamera açısı, mikrofon ve ışık düzenini çekim formatına göre seç.',
   eyebrow:'YouTube stüdyosu · Kartal',
   image:'/assets/studio-blue.webp',
   alt:'Mavi atmosfer ışığıyla donatılmış, çok kameralı YouTube video çekim stüdyosu konsepti',
   service:'youtube',
   facts:[['Çekim biçimi','Tek veya çok kamera'],['İçerik odağı','Video, Shorts ve seriler'],['Kiralama','Saatlik / günlük']],
-  intro:{title:'Kanalının bir sonraki videosu için doğru çekim ortamı',paragraphs:[
-    'Bir YouTube videosunda dikkat görüntüden önce hikâyeye, devamında ise ses ve ışığın tutarlılığına odaklanır. Evde sürekli yeniden kurulum yapmak yerine belirli bir çekim ortamında daha planlı üretim yapmak isteyebilirsin. Kartal’da YouTube stüdyosu arayan içerik üreticileri için önceliğimiz, çekim formatına uygun bir kurulum planı oluşturmak.',
-    'Haftalık kanal videoları, bilgi veren anlatımlar, konuklu programlar ve ürün incelemeleri farklı kamera açıları gerektirir. Tek kişinin konuştuğu bir videoda sade bir kadraj yeterli olabilirken karşılıklı sohbet için ikinci kamera ve kişiye özel mikrofon daha esnek bir kurguya imkân verir.',
-    'İçeriğini yatay YouTube videosu ve dikey Shorts formatlarında değerlendirmeyi düşünüyorsan bunu rezervasyonda belirt. Çekim sırasında ikinci kadrajı planlamak, sonradan görüntüyü kırpmaktan daha iyi sonuç verebilir. Ham kayıt teslimi ile kurgu, altyazı, kısa video gibi ek işlerin kapsamını ilk aşamada ayırmak bütçeni netleştirir.'
+  intro:{title:'YouTube videoları için stüdyo kiralama',paragraphs:[
+    'Kartal’da YouTube videosu çekmek isteyen içerik üreticileri için en önemli konulardan biri, birden fazla bölümü tutarlı ses ve görüntüyle tamamlayabilmek. Evde her video öncesinde kamera ve ışıkları yeniden kurmak yerine stüdyo kiralayarak belirli bir gün ve saat aralığında çekimlerini planlayabilirsin. Tek kişilik anlatım, konuklu yayın ve ürün incelemesi için gereken ekipman aynı değildir.',
+    'Bir uzmanlık videosunda konuşmacının yüzünü ve ifadelerini gösteren tek kamera yeterli olabilir. İki kişilik kanal programında geniş açıyla ortamı gösteren bir kamera ve konuşmacıların yakın planları kurguyu kolaylaştırır. Ürün incelemesinde ürünün küçük ayrıntılarını gösteren ek bir kadraj da gerekebilir. Kamera ve mikrofon sayısını seçmeden önce bölümün akışını çıkar.',
+    'YouTube Shorts da üretiyorsan 16:9 yatay ana video ile 9:16 dikey çekimlerin ayrıntılarını ayır. Dikey klip için konuşmacının ve ürünün kadraj içinde kalması, sonradan kırpılan video kadar önemlidir. Saatlik kiralama hesabına kurulum, deneme kaydı ve tekrarları dahil et. Montaj, altyazı veya kısa klip teslimi istiyorsan çekimden ayrı bir iş olarak teklifinde belirt.'
   ]},
-  context:{title:'İlk çekime hazırlan',description:'Rezervasyon talebinde aşağıdaki dört bilgiyi paylaş; paket seçeneklerini daha kolay karşılaştır.',list:['Kanalın konusu ve çekilecek video sayısı','Konuşmacı ve kamera sayısı','16:9 yatay ve 9:16 dikey içerik ihtiyacı','Tahmini çekim süresi ve teslim biçimi']},
-  formats:{title:'Kanal formatına göre çekim seçenekleri',description:'İçeriğin yapısı kamera, ses ve dekor ihtiyacını belirler.',cards:[
+  context:{title:'YouTube çekim kontrol listesi',description:'Rezervasyon talebinde aşağıdaki dört bilgiyi paylaş; paket seçeneklerini daha kolay karşılaştır.',list:['Kanalın konusu ve çekilecek video sayısı','Konuşmacı ve kamera sayısı','16:9 yatay ve 9:16 dikey içerik ihtiyacı','Tahmini çekim süresi ve teslim biçimi']},
+  formats:{title:'YouTube için hangi çekim formatını seçebilirsin?',description:'İçeriğin yapısı kamera, ses ve dekor ihtiyacını belirler.',cards:[
     ['Kamera önü anlatım','Uzmanlık, eğitim, kişisel marka veya haftalık gündem. Tek konuşmacıya odaklanan net bir ses ve sade arka plan tercih edilebilir.'],
     ['Konuklu video programı','Geniş plan ve konuşmacı yakın planlarını birlikte düşün. Birden fazla mikrofonla kurgu sırasında konuşma sırasını daha rahat yönetebilirsin.'],
     ['Ürün ve kısa video','Ürün veya ekipman sunumunda detay kadrajları için plan yap. Kısa videoların ilk cümlesini ve dikey çekimleri ayrı hazırlamak faydalı olur.']
   ]},
-  setup:{title:'Kamera, ışık ve ses birlikte çalışsın',image:'/assets/equip-blue-camera.webp',alt:'Profesyonel sinema kamerası ve tripod',description:'Örnek ekipman kataloğunda bir veya daha fazla kamerayla kurulum, temel LED aydınlatma ve ses kayıt seçenekleri bulunur. Çekimin amacına uygun teknik destek sonradan eklenebilir.',items:[
+  setup:{title:'YouTube çekimlerinde kamera, ışık ve mikrofon',image:'/assets/equip-blue-camera.webp',alt:'Profesyonel sinema kamerası ve tripod',description:'Örnek ekipman kataloğunda bir veya daha fazla kamerayla kurulum, temel LED aydınlatma ve ses kayıt seçenekleri bulunur. Çekimin amacına uygun teknik destek sonradan eklenebilir.',items:[
     ['Görüntü','4K kamera sınıfı, lens ve tripod seçenekleri'],['Ses','Broadcast mikrofon ve referans kulaklık'],['Işık','Softbox, temel LED ve dekor ışıkları'],['Ek hizmet','Teleprompter, operatör veya kurgu']
   ]},
-  workflow:{title:'Bir video bölümünü dört adımda planla',description:'İyi hazırlanmış bir konu akışı ile çekim süreni verimli kullan.',steps:[
+  workflow:{title:'YouTube çekim günü nasıl planlanır?',description:'İyi hazırlanmış bir konu akışı ile çekim süreni verimli kullan.',steps:[
     ['Bölüm fikrini netleştir','Hedef izleyiciyi, videonun ana sorusunu ve izleyiciye sunacağın faydayı kısa bir taslakta yaz.'],
     ['Kamera açılarını seç','Tek, iki ya da üç açıdan hangilerinin gerekli olduğunu içerik formatına göre belirle.'],
     ['Çekim gününü planla','Kurulum, ses kontrolü, tekrar çekimler ve kısa molalar için takvimde süre bırak.'],
