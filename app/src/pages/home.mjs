@@ -17,18 +17,18 @@ const icon=(name)=>'<svg class="home-icon" viewBox="0 0 24 24" fill="none" strok
  sliders:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="18" r="2" fill="currentColor"/>'
 }[name]||'')+'</svg>';
 const views=[
-{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',label:'Kartal’da YouTube stüdyosu',headline:'İçeriğine yakışan stüdyo',description:'YouTube ve podcast çekimleri için profesyonel kamera, ses ve ışık altyapısı',icon:'play',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
+{file:'reference-hero',thumb:'reference-hero-thumb',name:'YouTube stüdyosu',label:'Kartal’da YouTube stüdyosu',headline:'İçeriğine yakışan stüdyo',description:'Çok kameralı çekim, kontrollü ses ve profesyonel ışık',icon:'play',alt:'Üç kameralı, mavi ışıklı YouTube çekim stüdyosu'},
 {file:'studio-podcast',thumb:'studio-podcast-thumb',name:'Podcast stüdyosu',label:'Podcast stüdyosu',headline:'Sohbetin kayda değer',description:'Podcast, söyleşi ve röportaj kayıtları için özel ses ve kamera kurulumu',icon:'mic',alt:'Ahşap duvar önünde podcast mikrofonları ve masa'},
 {file:'studio-green',thumb:'studio-green-thumb',name:'Green Screen',label:'Green screen stüdyosu',headline:'Sahneni sen tasarla',description:'Yeşil fon ve kontrollü ışıkla içeriğinin görsel dünyasını özgürce oluştur',icon:'screen',alt:'Yeşil fonlu sinema çekim alanı'},
 {file:'studio-makeup',thumb:'studio-makeup-thumb',name:'Hazırlık odası',label:'Hazırlık odası',headline:'Kamera öncesi son dokunuş',description:'Makyaj ve kostüm hazırlığını rahatça tamamlayabileceğin özel bir alan',icon:'sun',alt:'Işıklı makyaj aynalarıyla hazırlık odası'},
 {file:'studio-lounge',thumb:'studio-lounge-thumb',name:'Dinlenme alanı',label:'Dinlenme ve karşılama alanı',headline:'Bir mola, yeni fikirler',description:'Çekimler arasında dinlen, ekibinle buluş ve sıradaki sahneyi planla',icon:'layers',alt:'Koltuk ve aydınlatmalı raflarla dinlenme alanı'}
 ];
 const spots=[
-{x:26.1,y:46.0,name:'Profesyonel kamera',copy:'Çok kameralı çekim için kamera sistemlerini incele.',url:'/ekipmanlar/#ekipman-camera'},
-{x:50.1,y:12.0,name:'Stüdyo aydınlatması',copy:'Softbox ve LED ışık seçeneklerini keşfet.',url:'/ekipmanlar/#ekipman-lighting'},
-{x:73.0,y:40.7,name:'İkinci çekim açısı',copy:'Çekimine uygun kamera sayısını seç.',url:'/ekipmanlar/#ekipman-camera'},
-{x:64.5,y:72.7,name:'Podcast mikrofonu',copy:'Mikrofon ve kayıt ekipmanlarını incele.',url:'/ekipmanlar/#ekipman-audio'},
-{x:88.0,y:55.0,name:'Set ve dekor',copy:'Stüdyo alanını 360° turla keşfet.',url:'/studyo-turu/'}
+{x:26.1,y:46.0,category:'Görüntü',name:'Ana çekim kamerası',copy:'YouTube videoları, sunumlar ve konuklu çekimler için ana kamera kadrajını planla.',url:'/ekipmanlar/#ekipman-camera',action:'Kamera seçenekleri',tone:'camera',icon:'camera'},
+{x:50.1,y:12.0,category:'Aydınlatma',name:'Sinematik stüdyo ışığı',copy:'Softbox ve LED ışıklarla dengeli bir aydınlatma, yumuşak gölgeler ve doğal ten tonları hedefle.',url:'/ekipmanlar/#ekipman-lighting',action:'Işık sistemlerini incele',tone:'light',icon:'sun'},
+{x:73.0,y:40.7,category:'Çok kameralı çekim',name:'İkinci kamera açısı',copy:'Sunucu ve konuk kadrajlarını ayrı ayrı planla, çekimine farklı bakış açıları kat.',url:'/ekipmanlar/#ekipman-camera',action:'Çekim ekipmanları',tone:'angle',icon:'video'},
+{x:64.5,y:72.7,category:'Ses kaydı',name:'Podcast mikrofonu',copy:'Söyleşiler, podcast ve konuşma odaklı videolar için net, kontrollü ses kaydı oluştur.',url:'/ekipmanlar/#ekipman-audio',action:'Ses ekipmanlarını incele',tone:'audio',icon:'mic'},
+{x:88.0,y:55.0,category:'Set ve dekor',name:'YouTube içerik çekim alanı',copy:'Ahşap paneller, sıcak ışık ve dekorla kanalının tarzına uygun bir çekim atmosferi oluştur.',url:'/youtube-studyosu/',action:'YouTube stüdyosunu keşfet',tone:'set',icon:'play'}
 ];
 const studios=[
 {label:'YouTube Stüdyosu',href:'/youtube-studyosu/',file:'reference-hero',icon:'play',desc:'Video içerikler, program çekimleri ve çevrimiçi yayınlar için ideal.'},
@@ -64,8 +64,13 @@ const body=`
     <p class="home-hero-description" data-copy-description>${views[0].description}</p>
   </div>
   <div class="home-hotspots" aria-label="Stüdyo ekipmanı keşif noktaları">
-    ${spots.map((s,i)=>`<button class="home-hotspot" type="button" data-home-spot="${i}" aria-label="${s.name}" aria-expanded="false" aria-controls="home-spot-info" data-spot-title="${s.name}" data-spot-copy="${s.copy}" data-spot-url="${s.url}" style="--x:${s.x}%;--y:${s.y}%"></button>`).join('')}
-    <div class="home-spot-info" id="home-spot-info" hidden><button type="button" data-close-spot aria-label="Bilgiyi kapat">×</button><strong data-spot-title-output></strong><p data-spot-copy-output></p><a data-spot-link href="/ekipmanlar/">İncele →</a></div>
+    ${spots.map((s,i)=>`<button class="home-hotspot" type="button" data-home-spot="${i}" aria-label="${s.name}" aria-expanded="false" aria-controls="home-spot-info" data-spot-title="${s.name}" data-spot-category="${s.category}" data-spot-copy="${s.copy}" data-spot-url="${s.url}" data-spot-action="${s.action}" data-spot-tone="${s.tone}" data-spot-x="${s.x}" data-spot-y="${s.y}" style="--x:${s.x}%;--y:${s.y}%"><span class="home-hotspot-dot" aria-hidden="true"></span></button>`).join('')}
+    <div class="home-spot-info" id="home-spot-info" role="region" aria-label="Çekim alanı bilgisi" hidden>
+      <button class="home-spot-close" type="button" data-close-spot aria-label="Bilgiyi kapat">×</button>
+      <div class="home-spot-meta"><span class="home-spot-glyph" aria-hidden="true">${spots.map(s=>`<span data-spot-icon="${s.tone}" hidden>${icon(s.icon)}</span>`).join('')}</span><span data-spot-category-output></span></div>
+      <strong data-spot-title-output></strong><p data-spot-copy-output></p>
+      <a data-spot-link href="/ekipmanlar/"><span data-spot-action-output></span><span aria-hidden="true">→</span></a>
+    </div>
   </div>
   <a class="home-tour-button" href="/studyo-turu/">Stüdyo turu <span aria-hidden="true">→</span></a>
   <p class="home-visually-hidden" data-home-view-label aria-live="polite">YouTube stüdyosu</p>
