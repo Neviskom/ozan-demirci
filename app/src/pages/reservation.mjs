@@ -4,7 +4,7 @@ export default {
  description:'Kartal YouTube, podcast, green screen ve kurumsal video stüdyosu için çekim tarihini, paketini ve ekipmanlarını seçerek rezervasyon talebi oluştur.',
  image:'/assets/studio-blue.webp',styles:['/booking.css'],scripts:['/booking.js'],
  body:`<div class="bk-page" data-booking-page="reservation">
- <section class="bk-reservation-head"><div class="shell"><h1>Stüdyo rezervasyonu</h1><p>Çekim türünü, süresini ve ekipmanını seç. Müsaitlik teyidinden sonra rezervasyonunu kesinleştir.</p></div></section>
+ <section class="bk-reservation-head"><img src="/assets/reference-hero.webp" alt="Çok kameralı stüdyo konsepti" width="2160" height="627" fetchpriority="high"><div class="shell"><h1>Stüdyo rezervasyonu</h1><p>Çekim türünü, süresini ve ekipmanını seç. Müsaitlik teyidinden sonra rezervasyonunu kesinleştir.</p></div></section>
  <section class="shell bk-section bk-reservation-section">
  ${draftNote('Ekipman ve fiyatlar örnek olarak gösterilir. Bu form üzerinden iletilen talep kesin rezervasyon değildir.')}
  <div class="bk-reservation-grid">

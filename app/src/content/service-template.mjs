@@ -33,6 +33,18 @@ export function serviceHero({h1,lead,image,alt,eyebrow,service,path,primaryLabel
   </section>`;
 }
 
+// Each format has a relevant studio or equipment photograph; all are concept visuals.
+const formatPhotos={
+ youtube:['equip-blue-camera','studio-podcast','studio-green'],
+ podcast:['equip-blue-audio','studio-podcast','reference-hero'],
+ 'green-screen':['studio-green','equip-blue-light','equip-editing-desk'],
+ corporate:['studio-lounge','studio-green','studio-podcast'],
+ other:['studio-blue','studio-podcast','studio-lounge']
+};
+const formatImage=(path,service,i)=>{
+ const files=path==='/roportaj-studyosu/'?['studio-lounge','equip-blue-camera','studio-podcast']:path==='/kiralik-cekim-studyosu/'?['studio-blue','studio-podcast','reference-hero']:path==='/istanbul-anadolu-yakasi-studyosu/'?['equip-blue-camera','equip-control-room','studio-podcast']:formatPhotos[service]??formatPhotos.other;
+ return files[i%files.length];
+};
 export function servicePage(data) {
   const {
     path,title,description,h1,lead,image,alt,eyebrow,service,facts,intro,formats,
@@ -43,13 +55,9 @@ export function servicePage(data) {
   const body = `
     ${serviceHero(data)}
     <div class="shell svc-facts" aria-label="Çekim planının temel bilgileri">${facts.map(f=>`<div><p>${e(f[0])}</p><strong>${e(f[1])}</strong></div>`).join('')}</div>
-    <section class="shell svc-intro">
-      <div><p class="svc-overline">Çekimini tasarla</p><h2>${e(intro.title)}</h2><div class="svc-prose">${intro.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</div></div>
-      <aside class="svc-planner" aria-label="Hızlı çekim planı"><h3>${e(context.title)}</h3><p>${e(context.description)}</p><ul class="svc-ticks">${context.list.map(x=>`<li>${e(x)}</li>`).join('')}</ul><a class="button svc-primary" href="${e(reserve)}">Çekim talebi oluştur <span aria-hidden="true">↗</span></a><a class="svc-inline-link" href="/fiyatlar/">Paketleri ve fiyatları karşılaştır <span aria-hidden="true">→</span></a></aside>
-    </section>
     <section class="svc-band"><div class="shell svc-section">
       <div class="svc-heading"><div><p class="svc-overline">Kullanım alanları</p><h2>${e(formats.title)}</h2></div><p>${e(formats.description)}</p></div>
-      <div class="svc-use-grid">${formats.cards.map(card=>`<article class="svc-use-card"><h3>${e(card[0])}</h3><p>${e(card[1])}</p></article>`).join('')}</div>
+      <div class="svc-use-grid">${formats.cards.map(card=>`<article class="svc-use-card svc-use-visual"><img class="svc-use-photo" src="/assets/${e(formatImage(path,service,formats.cards.indexOf(card)))}.webp" alt="${e(card[0])} çekim konsepti" width="640" height="360" loading="lazy" decoding="async"><div class="svc-use-body"><h3>${e(card[0])}</h3><p>${e(card[1])}</p></div></article>`).join('')}</div>
     </div></section>
     <section class="shell svc-section svc-setup">
       <figure><img src="${e(setup.image)}" alt="${e(setup.alt)}" width="630" height="472" loading="lazy" decoding="async"><figcaption>Çekim alanı ve donanım konsepti</figcaption></figure>
@@ -58,6 +66,10 @@ export function servicePage(data) {
         <p class="svc-note">Gösterilen donanım seçenekleri örnek kataloğa aittir. Net model, kapasite ve dahil hizmetler çekim öncesinde teyit edilir.</p>
         <a class="svc-inline-link" href="/ekipmanlar/">Tüm ekipman seçeneklerini gör <span aria-hidden="true">→</span></a>
       </div>
+    </section>
+    <section class="shell svc-intro">
+      <div><p class="svc-overline">Çekimini tasarla</p><h2>${e(intro.title)}</h2><div class="svc-prose">${intro.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</div></div>
+      <aside class="svc-planner" aria-label="Hızlı çekim planı"><h3>${e(context.title)}</h3><p>${e(context.description)}</p><ul class="svc-ticks">${context.list.map(x=>`<li>${e(x)}</li>`).join('')}</ul><a class="button svc-primary" href="${e(reserve)}">Çekim talebi oluştur <span aria-hidden="true">↗</span></a><a class="svc-inline-link" href="/fiyatlar/">Paketleri ve fiyatları karşılaştır <span aria-hidden="true">→</span></a></aside>
     </section>
     <section class="svc-process-band"><div class="shell svc-section">
       <div class="svc-heading"><div><p class="svc-overline">Adım adım</p><h2>${e(workflow.title)}</h2></div><p>${e(workflow.description)}</p></div>

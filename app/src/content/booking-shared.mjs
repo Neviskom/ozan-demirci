@@ -12,6 +12,18 @@ const packageUseCases={
 export const priceUnit = addon => addon.unit === 'hour' ? ' / saat' : ' / seans';
 export const availability = (addon,pkg) => pkg.includedAddonIds.includes(addon.id) ? 0 : addon.maxByPackage?.[pkg.id] ?? addon.max;
 
+export const addonVisual = {
+ 'extra-camera':{image:'/assets/equip-blue-camera.webp',alt:'Profesyonel kamera konsepti'},
+ 'extra-mic':{image:'/assets/equip-blue-audio.webp',alt:'Yayın mikrofonu konsepti'},
+ 'led-light':{image:'/assets/equip-blue-light.webp',alt:'Profesyonel LED aydınlatma konsepti'},
+ teleprompter:{image:'/assets/equip-blue-camera.webp',alt:'Kamera önü sunum ekipmanı konsepti'},
+ switcher:{image:'/assets/equip-control-room.webp',alt:'Çok kameralı görüntü reji masası konsepti'},
+ operator:{image:'/assets/reference-hero.webp',alt:'Kameraları ve stüdyo ışıklarını içeren teknik kurulum'},
+ editing:{image:'/assets/equip-editing-desk.webp',alt:'Video kurgu çalışma alanı konsepti'},
+ 'short-clips':{image:'/assets/equip-editing-desk.webp',alt:'Dikey video düzenleme ekranı konsepti'}
+};
+const packageVisuals=['/assets/studio-blue.webp','/assets/studio-podcast.webp','/assets/reference-hero.webp'];
+
 export function pageHero({kicker,title,description,image,alt,link='/rezervasyon/',cta='Çekim talebi oluştur',secondary='',secondaryLink='/fiyatlar/'}) {
  return `<section class="bk-hero">
    <img class="bk-hero-image" src="${esc(image)}" alt="${esc(alt)}" width="1600" height="900" fetchpriority="high">
@@ -24,7 +36,7 @@ export function pageHero({kicker,title,description,image,alt,link='/rezervasyon/
 
 export function packageCards(){
  return `<div class="bk-packages" aria-label="Stüdyo kiralama paketleri">${catalog.packages.map((p,i)=>`<article class="bk-package ${i===1?'bk-package-highlight':''}" data-package-card="${esc(p.id)}">
- <div class="bk-package-top"><span class="bk-package-duration">${p.duration} saat</span><span class="bk-package-dot" aria-hidden="true"></span></div>
+ <img class="bk-package-photo" src="${esc(packageVisuals[i]??packageVisuals[0])}" alt="" width="640" height="360" loading="lazy" decoding="async"><div class="bk-package-top"><span class="bk-package-duration">${p.duration} saat</span><span class="bk-package-dot" aria-hidden="true"></span></div>
  <h3>${esc(p.name)}</h3><p class="bk-package-description">${esc(packageUseCases[p.id]??p.description)}</p>
  <p class="bk-rate"><strong>${money(p.hourlyRate*p.duration)}</strong><small>/ ${p.duration} saat</small></p>
  <p class="bk-package-unit">${money(p.hourlyRate)} / saat</p>
@@ -41,7 +53,7 @@ export function quoteControls({ compact=false }={}){
  <label class="bk-field">Kiralama paketi <select id="bk-package-select" name="packageId">${catalog.packages.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.hourlyRate)}/saat</option>`).join('')}</select></label>
  <label class="bk-field">Çekim süresi <select id="bk-duration-select" name="duration">${durations.map(d=>`<option value="${d}"${d===p.duration?' selected':''}>${d} saat</option>`).join('')}</select></label></div>
  <h3 class="bk-addon-heading">Ek ekipman ve hizmetler</h3>
- <div class="bk-addon-list">${catalog.addons.map(a=>`<div class="bk-addon" data-addon-row="${esc(a.id)}"><div class="bk-addon-text"><label for="bk-addon-${esc(a.id)}">${esc(a.name)}</label><small>${esc(a.description)} · ${money(a.price)}${priceUnit(a)}</small><small data-addon-note class="bk-addon-note">En fazla ${availability(a,p)} adet</small></div><div class="bk-stepper"><button type="button" class="bk-step" data-step="-1" aria-label="${esc(a.name)} azalt">−</button><input id="bk-addon-${esc(a.id)}" data-addon-qty="${esc(a.id)}" type="number" min="0" max="${availability(a,p)}" step="1" value="0" inputmode="numeric" aria-label="${esc(a.name)} adedi"><button type="button" class="bk-step" data-step="1" aria-label="${esc(a.name)} artır">+</button></div></div>`).join('')}</div>
+ <div class="bk-addon-list">${catalog.addons.map(a=>`<div class="bk-addon" data-addon-row="${esc(a.id)}"><img class="bk-addon-photo" src="${esc(addonVisual[a.id]?.image??'/assets/studio-blue.webp')}" alt="" width="100" height="100" loading="lazy" decoding="async"><div class="bk-addon-text"><label for="bk-addon-${esc(a.id)}">${esc(a.name)}</label><small>${esc(a.description)}</small><strong class="bk-addon-price">${money(a.price)}<small>${priceUnit(a)}</small></strong><small data-addon-note class="bk-addon-note">En fazla ${availability(a,p)} adet</small></div><div class="bk-stepper"><button type="button" class="bk-step" data-step="-1" aria-label="${esc(a.name)} azalt">−</button><input id="bk-addon-${esc(a.id)}" data-addon-qty="${esc(a.id)}" type="number" min="0" max="${availability(a,p)}" step="1" value="0" inputmode="numeric" aria-label="${esc(a.name)} adedi"><button type="button" class="bk-step" data-step="1" aria-label="${esc(a.name)} artır">+</button></div></div>`).join('')}</div>
  <button class="bk-text-button" type="button" id="bk-reset">Ek hizmetleri sıfırla</button>
  </section>`;
 }
