@@ -1,0 +1,118 @@
+/* Mobile layout: one gutter, fewer nested frames, and a full-width navigation sheet. */
+.mobile-nav-feature{display:none}
+@media(max-width:1000px){
+  :root{--mobile-header-height:64px}
+  body.mobile-menu-open{overflow:hidden;overscroll-behavior:none}
+  body:is(.home-page,.inner-page) .site-header{position:sticky;top:0;z-index:60;background:linear-gradient(110deg,#def3ff,#f4fbff);box-shadow:0 2px 12px #0c314c0e}
+  body:is(.home-page,.inner-page) .header-inner{width:calc(100% - 20px);height:var(--mobile-header-height);gap:8px}
+  body:is(.home-page,.inner-page) .brand{gap:7px}
+  body:is(.home-page,.inner-page) .brand-name,body:is(.home-page,.inner-page) .brand-name span{font-size:16px}
+  body:is(.home-page,.inner-page) .header-book{font-size:12px;min-height:40px;padding:8px 12px;gap:6px}
+  body:is(.home-page,.inner-page) .mobile-toggle{flex:0 0 43px;width:43px;height:43px;display:grid;align-content:center;justify-items:center;gap:5px;background:#e9f6fe;border:1px solid #bbdfef;border-radius:12px;padding:0;transition:background .2s,border .2s}
+  .mobile-toggle span{width:20px;height:2px;margin:0;border-radius:3px;transition:transform .25s,opacity .2s,background .2s}
+  body:is(.home-page,.inner-page) .mobile-toggle[aria-expanded=true]{background:#102a40;border-color:#102a40}
+  .mobile-toggle[aria-expanded=true] span{background:white}
+  .mobile-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+  .mobile-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+  .mobile-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+  body:is(.home-page,.inner-page) .primary-nav{
+    display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;left:0;right:0;top:var(--mobile-header-height);bottom:0;max-height:none;
+    margin:0;padding:12px 10px max(22px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+    border:0;border-top:1px solid #cde4f3;border-radius:0;box-shadow:none;background:linear-gradient(155deg,#e9f7ff,#f9fdff 60%,#def1fd);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .23s,transform .23s,visibility .23s
+  }
+  body:is(.home-page,.inner-page) .primary-nav.mobile-open{display:flex;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+  .mobile-nav-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
+  .mobile-tour-link,.mobile-book-link{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;padding:11px;color:white;border-radius:12px;min-height:105px;line-height:1.2;font-weight:700}
+  .mobile-tour-link{background:#0e283e;box-shadow:0 6px 14px #15364f20}
+  .mobile-tour-link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .mobile-tour-link::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061a2ceb,#0a263a23);z-index:-1}
+  .mobile-tour-link small{display:block;color:#b8e4ff;font-size:12px;margin-bottom:4px}
+  .mobile-tour-link strong{font-size:16px}
+  .mobile-book-link{background:radial-gradient(ellipse at 100% 0%,#18a9fa,transparent 70%),linear-gradient(135deg,#067cde,#0d56b2);flex-wrap:wrap;align-content:space-between;box-shadow:0 6px 14px #0077d62a}
+  .mobile-book-link .calendar-icon{flex-basis:17px;margin-right:calc(100% - 18px);margin-top:4px}
+  .mobile-book-link>span:nth-child(2){font-size:15px}
+  body:is(.home-page,.inner-page) .primary-nav>a,body:is(.home-page,.inner-page) .nav-trigger{
+    display:flex;align-items:center;justify-content:space-between;min-height:54px;width:100%;padding:13px 12px;margin:0;color:#122b40;font-size:16px;font-weight:700;line-height:1.2;border:0;border-bottom:1px solid #cfdfed
+  }
+  body:is(.home-page,.inner-page) .primary-nav>a::after{content:"↗";font-size:16px;color:#4881a8;font-weight:400}
+  body:is(.home-page,.inner-page) .primary-nav>a[aria-current=page],body:is(.home-page,.inner-page) .nav-trigger[aria-expanded=true]{color:#0069c0;background:#dceffe;border-radius:10px;border-bottom-color:transparent}
+  .nav-trigger .chevron{width:9px;height:9px;margin-right:3px}
+  body:is(.home-page,.inner-page) .mega-menu{position:static;grid-template-columns:minmax(0,1fr);padding:8px 0 12px;gap:10px;background:none}
+  .mega-cards{grid-template-columns:minmax(0,1fr);gap:6px}
+  .mega-card{display:grid;grid-template-columns:102px minmax(0,1fr) 28px;align-items:center;gap:9px;padding:0;min-height:68px;background:#fff;border:1px solid #d3e6f2;border-radius:10px}
+  .mega-card img{height:68px;width:102px;object-fit:cover}
+  .mega-card>span:not(.nav-card-arrow){display:grid;gap:4px;padding:4px 0}
+  .mega-card strong{font-size:14px;line-height:1.25}
+  .mega-card small{display:block;font-size:12px;color:#526d81}
+  .nav-card-arrow{position:static;background:#e5f4fd;color:#1667a2;font-size:13px;width:24px;height:24px}
+  .mega-links{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0;border:0}
+  .mega-links a{padding:10px 11px;font-size:13px;display:flex;justify-content:space-between;color:#266185;border-top:1px solid #d8e7f0;min-height:40px;align-items:center}
+}
+@media(max-width:760px){
+  :root{--mobile-gutter:9px;--mobile-card-padding:11px}
+  .shell,body:is(.home-page,.inner-page) main .shell{width:calc(100% - 2 * var(--mobile-gutter))}
+  body:is(.home-page,.inner-page) main .shell.shell{max-width:100%}
+  .inner-page{--interior-section:30px}
+  .inner-page h1,.inner-page h2,.inner-page h3{overflow-wrap:break-word}
+  .inner-page :is(.svc-hero-copy,.bk-hero-copy,.info-hero .shell){padding-inline:3px}
+  .inner-page :is(.bk-hero,.svc-hero,.info-hero) p{max-width:100%}
+  .inner-page .svc-breadcrumb{left:1px}
+  .inner-page .svc-intro>div:first-child{background:none;border:0;box-shadow:none;border-radius:0;padding:0 3px}
+  .inner-page .svc-intro .svc-prose,.inner-page .blog-prose{font-size:16px;line-height:1.66}
+  .inner-page .svc-intro>div:first-child>h2,.inner-page .svc-intro>div:first-child>.svc-overline{text-align:left}
+  .inner-page :is(.svc-planner,.svc-setup>div,.svc-use-body,.svc-photo-card>div,.svc-use-card:not(.svc-use-visual),.bk-equipment-body,.bk-quote-controls,.bk-form-panel,.bk-summary,.bk-service-card>.bk-service-body,.info-prose,.info-aside,.blog-card-copy,.blog-key,.blog-inline-cta,.blog-index-end,.blog-side-cta,.blog-side-links,.tour-viewing,.tour-cta){padding:var(--mobile-card-padding)}
+  .inner-page :is(.svc-planner,.bk-quote-controls,.bk-form-panel,.info-prose,.info-aside){border-radius:13px;box-shadow:0 3px 9px #244a6409}
+  .inner-page .info-prose:not(.info-legal){padding-inline:3px;background:transparent;border:0;box-shadow:none}
+  .inner-page .info-card>div{padding:10px}
+  .inner-page .svc-planner .svc-ticks{width:100%;max-width:none;gap:4px}
+  .inner-page .svc-planner .svc-ticks li{padding:8px 1px;background:none;border:0;border-radius:0;border-bottom:1px solid #bedbea}
+  .inner-page .svc-specs>div{padding:8px 1px;border:0;border-bottom:1px solid #d7e7ef;border-radius:0;background:transparent;gap:6px}
+  .inner-page .svc-use-grid,.inner-page .svc-related-grid,.inner-page .svc-directory-grid{gap:9px}
+  .inner-page .bk-gear-nav{gap:6px}
+  .inner-page .bk-equipment-grid{gap:15px}
+  .inner-page .bk-equipment-photo{aspect-ratio:1.98}
+  .inner-page .bk-equipment-photo figcaption{padding:12px}
+  .inner-page .bk-equipment-body{gap:9px;padding:11px}
+  .inner-page .bk-equipment-body .bk-gear-description{font-size:15px;line-height:1.58}
+  .inner-page .bk-gear-specs{gap:0;border-top:1px solid #dcebf4}
+  .inner-page .bk-gear-specs>div{padding:10px 0;gap:8px;background:transparent;border:0;border-radius:0;border-bottom:1px solid #dcebf4;font-size:14px}
+  .inner-page .bk-gear-specs dd{font-size:12px;padding:4px 7px;min-width:58px}
+  .inner-page .bk-equipment-bottom{margin:3px -11px -11px;border:0;border-top:1px solid #d2e5f0;border-radius:0;padding:10px 11px;background:#e5f3fd;gap:7px}
+  .inner-page .bk-equipment-bottom .bk-btn{min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
+  .inner-page .bk-summary-total{padding:10px 1px;background:transparent;border:0;border-top:1px solid #ffffff35;border-radius:0}
+  .inner-page .bk-form-panel fieldset{margin-bottom:18px}
+  .inner-page .bk-addon,.inner-page .bk-addon-selected{padding:8px 5px;border-radius:9px;gap:6px}
+  .inner-page .bk-addon-list{gap:5px}
+  .inner-page .bk-addon-photo{border-radius:7px}
+  .inner-page .bk-faq details,.inner-page .svc-faq-list details,.inner-page .info-faq details{padding-inline:10px}
+  .inner-page .blog-time,.inner-page .blog-article-meta>span:not(:first-child){display:none}
+  .inner-page .blog-article-meta{margin-bottom:8px}
+  .inner-page .blog-featured-content{max-width:100%;padding:17px 13px}
+  .inner-page .blog-inline-toc{padding:11px;border-radius:9px}
+  .inner-page .blog-faq details{padding-inline:10px}
+  .inner-page .blog-article-photo{margin-bottom:18px}
+  .inner-page .blog-prose{padding-inline:3px}
+  .inner-page .blog-card-copy{gap:8px}
+  .inner-page .tour-viewing{padding:5px}
+  .inner-page .tour-view-top,.inner-page .tour-view-bottom{padding-inline:3px}
+  .inner-page .tour-area-card{min-width:0}
+  .home-page .home-booking-bar{width:calc(100% - 18px);padding:12px 10px}
+  .home-page .home-card-body{padding:10px;gap:8px}
+  .home-page .home-plan-card,.home-page .home-quick-book,.home-page .home-faq{padding:11px}
+  .home-page .home-faq-list summary{padding-inline:8px}
+  .home-page .home-faq-list details p{padding-inline:8px}
+  .home-page .home-gear-card .home-card-body{padding:9px 6px}
+  .footer-grid{gap:20px 12px}
+}
+@media(max-width:360px){
+  body:is(.home-page,.inner-page) .header-inner{width:calc(100% - 14px);gap:5px}
+  body:is(.home-page,.inner-page) .brand-name,body:is(.home-page,.inner-page) .brand-name span{font-size:14px}
+  body:is(.home-page,.inner-page) .header-book{font-size:11px;padding-inline:8px}
+  body:is(.home-page,.inner-page) .mobile-toggle{flex-basis:40px;width:40px}
+  .mobile-tour-link,.mobile-book-link{padding:10px}
+  .mobile-tour-link strong,.mobile-book-link>span:nth-child(2){font-size:14px}
+  .inner-page .bk-equipment-bottom .bk-btn{font-size:12px;padding:7px}
+  .inner-page .bk-addon,.inner-page .bk-addon-selected{grid-template-columns:38px minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){.mobile-toggle,.mobile-toggle span,.primary-nav{transition:none!important}}

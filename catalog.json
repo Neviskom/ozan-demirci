@@ -1,0 +1,229 @@
+{
+  "version": "studio-kartal-demo-2026-12-16",
+  "currency": "TRY",
+  "demo": true,
+  "packages": [
+    {
+      "id": "studio",
+      "name": "Saatlik Kiralama",
+      "tag": "SAATLİK",
+      "duration": 1,
+      "hourlyRate": 1500,
+      "description": "Kısa süreli çekim ve hızlı içerik üretimi için esnek kiralama.",
+      "includes": [
+        "1 adet 4K sinema kamera",
+        "1 broadcast mikrofon",
+        "Temel LED ışık seti",
+        "Ham ses ve video kayıtları"
+      ],
+      "includedAddonIds": []
+    },
+    {
+      "id": "creator",
+      "name": "Yarım Gün",
+      "tag": "YARIM GÜN",
+      "duration": 4,
+      "hourlyRate": 2200,
+      "description": "Daha kapsamlı çekimler için ideal, uzun soluklu kullanım.",
+      "includes": [
+        "2 adet 4K sinema kamera",
+        "2 broadcast mikrofon",
+        "3 nokta ışık kurulumu",
+        "Çok kanallı ses kaydı",
+        "Ham kayıt teslimi"
+      ],
+      "includedAddonIds": []
+    },
+    {
+      "id": "full",
+      "name": "Tam Gün",
+      "tag": "TAM GÜN",
+      "duration": 8,
+      "hourlyRate": 3250,
+      "description": "Gün boyu kesintisiz stüdyo kullanımını rahatça planla.",
+      "includes": [
+        "3 adet 4K sinema kamera",
+        "4 broadcast mikrofon",
+        "Tam ışık ve dekor kurulumu",
+        "Canlı görüntü reji seti",
+        "Teknik operatör",
+        "Ham kayıt teslimi"
+      ],
+      "includedAddonIds": [
+        "switcher",
+        "operator"
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "camera",
+      "name": "Profesyonel Kameralar",
+      "photo": "assets/equip-blue-camera.webp",
+      "alt": "Tripodda profesyonel sinema kamera sistemi konsepti",
+      "items": [
+        [
+          "Sony FX30 sınıfı 4K kamera",
+          "3 adet"
+        ],
+        [
+          "Sigma 18–50 mm f/2.8",
+          "3 adet"
+        ],
+        [
+          "Profesyonel video tripodu",
+          "3 adet"
+        ]
+      ],
+      "addon": "extra-camera",
+      "description": "Yüksek görüntü kalitesiyle çekim yap."
+    },
+    {
+      "id": "audio",
+      "name": "Podcast Mikrofonları",
+      "photo": "assets/equip-blue-audio.webp",
+      "alt": "Broadcast mikrofon, ses mikseri ve kulaklık konsepti",
+      "items": [
+        [
+          "Shure SM7B sınıfı mikrofon",
+          "4 adet"
+        ],
+        [
+          "RØDECaster Pro II",
+          "1 adet"
+        ],
+        [
+          "Kapalı tip monitör kulaklık",
+          "4 adet"
+        ]
+      ],
+      "addon": "extra-mic",
+      "description": "Net ve temiz ses kaydı al."
+    },
+    {
+      "id": "lighting",
+      "name": "Stüdyo Işık Sistemleri",
+      "photo": "assets/equip-blue-light.webp",
+      "alt": "Softbox ve profesyonel LED stüdyo ışığı konsepti",
+      "items": [
+        [
+          "amaran 200x sınıfı LED",
+          "2 adet"
+        ],
+        [
+          "Softbox + grid",
+          "2 adet"
+        ],
+        [
+          "RGB LED tüp ışık",
+          "2 adet"
+        ]
+      ],
+      "addon": "led-light",
+      "description": "Profesyonel ışık kurulumuyla ideal görüntü elde et."
+    },
+    {
+      "id": "acoustic",
+      "name": "Akustik Stüdyo",
+      "photo": "assets/equip-blue-acoustic.webp",
+      "alt": "Mavi ışıklı profesyonel akustik stüdyo duvarı konsepti",
+      "items": [
+        [
+          "Akustik ses yalıtım panelleri",
+          "Stüdyo"
+        ],
+        [
+          "Çok kanallı ses kayıt ünitesi",
+          "1 adet"
+        ],
+        [
+          "Referans kulaklık",
+          "4 adet"
+        ]
+      ],
+      "addon": "extra-mic",
+      "description": "Daha temiz ses ve kontrollü kayıt ortamı."
+    }
+  ],
+  "addons": [
+    {
+      "id": "extra-camera",
+      "name": "Ek 4K kamera",
+      "description": "Farklı çekim açısı",
+      "unit": "hour",
+      "price": 600,
+      "max": 2,
+      "maxByPackage": {
+        "studio": 2,
+        "creator": 1,
+        "full": 0
+      }
+    },
+    {
+      "id": "extra-mic",
+      "name": "Ek broadcast mikrofon",
+      "description": "İlave konuşmacı",
+      "unit": "hour",
+      "price": 200,
+      "max": 3,
+      "maxByPackage": {
+        "studio": 3,
+        "creator": 2,
+        "full": 0
+      }
+    },
+    {
+      "id": "led-light",
+      "name": "Ek LED ışık",
+      "description": "Dekor ve atmosfer ışığı",
+      "unit": "hour",
+      "price": 300,
+      "max": 2,
+      "maxByPackage": {
+        "studio": 2,
+        "creator": 1,
+        "full": 0
+      }
+    },
+    {
+      "id": "teleprompter",
+      "name": "Teleprompter",
+      "description": "Metinli sunum ve anlatım",
+      "unit": "session",
+      "price": 650,
+      "max": 1
+    },
+    {
+      "id": "switcher",
+      "name": "Çok kamera reji",
+      "description": "Görüntü geçiş kontrolü",
+      "unit": "session",
+      "price": 900,
+      "max": 1
+    },
+    {
+      "id": "operator",
+      "name": "Teknik operatör",
+      "description": "Çekim boyunca teknik destek",
+      "unit": "hour",
+      "price": 750,
+      "max": 1
+    },
+    {
+      "id": "editing",
+      "name": "Temel video kurgu",
+      "description": "Bir videonun düzenlenmesi",
+      "unit": "session",
+      "price": 1800,
+      "max": 1
+    },
+    {
+      "id": "short-clips",
+      "name": "Kısa video / Reels",
+      "description": "Her ek kısa video için",
+      "unit": "session",
+      "price": 400,
+      "max": 5
+    }
+  ]
+}

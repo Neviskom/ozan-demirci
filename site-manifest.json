@@ -1,0 +1,232 @@
+[
+  {
+    "path": "/hakkimizda/",
+    "title": "Stüdyo Kartal Hakkında | İçerik Üretim Alanı",
+    "description": "Stüdyo Kartal’ın YouTube, podcast, video ve kurumsal içerik üretimi için geliştirdiği çekim planlama yaklaşımını keşfet.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Stüdyo Kartal hakkında"
+  },
+  {
+    "path": "/blog/cekim-gunu-hazirlik-listesi/",
+    "title": "Çekim günü kontrol listesi: Stüdyoya hazırlık | Stüdyo Kartal",
+    "description": "Çekimden önce metin, dekor, konuk, kıyafet, ekipman, dosya teslimi ve süre planlamasını tamamlamak için pratik kontrol listesi.",
+    "image": "/assets/studio-makeup.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Çekim günü kontrol listesi: Stüdyoya hazırlık"
+  },
+  {
+    "path": "/blog/cok-kamerali-video-cekimi/",
+    "title": "Çok kameralı video çekimi nasıl planlanır? | Stüdyo Kartal",
+    "description": "Çok kameralı çekimlerde genel plan, yakın plan, eşleşen kamera ayarları, ses senkronu ve dosya düzeniyle daha akıcı kurgu hazırlayın.",
+    "image": "/assets/studio-blue.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Çok kameralı video çekimi nasıl planlanır?"
+  },
+  {
+    "path": "/blog/green-screen-cekim-nasil-yapilir/",
+    "title": "Green screen çekimi nasıl yapılır? | Stüdyo Kartal",
+    "description": "Yeşil ekran stüdyosunda fonu eşit aydınlatma, doğru mesafe, kıyafet seçimi ve temiz kenarlar için chroma key testini adım adım öğrenin.",
+    "image": "/assets/studio-green.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Green screen çekimi nasıl yapılır?"
+  },
+  {
+    "path": "/blog/kurumsal-video-cekim-planlama/",
+    "title": "Kurumsal video çekimi nasıl planlanır? | Stüdyo Kartal",
+    "description": "Marka tanıtımı, yönetici röportajı ve eğitim videosu için hedef, senaryo, çekim akışı, kurgu ve teslim planını adım adım oluşturun.",
+    "image": "/assets/studio-lounge.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Kurumsal video çekimi nasıl planlanır?"
+  },
+  {
+    "path": "/blog/podcast-kaydi-icin-gerekli-ekipmanlar/",
+    "title": "Podcast kaydı için hangi ekipmanlar gerekir? | Stüdyo Kartal",
+    "description": "Sesli veya görüntülü podcast için mikrofon, kulaklık, ses kayıt cihazı ve kamera seçimi. Tek kişilik ve konuklu kayıtlar için ekipman rehberi.",
+    "image": "/assets/studio-podcast.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Podcast kaydı için hangi ekipmanlar gerekir?"
+  },
+  {
+    "path": "/blog/podcast-sesi-yanki-gurultu-kontrolu/",
+    "title": "Podcast kaydında yankı ve gürültü nasıl azalır? | Stüdyo Kartal",
+    "description": "Podcast kaydında yankı, ortam gürültüsü, mikrofon mesafesi ve ses seviyesi kontrolü için çekim anında uygulanabilecek pratik yöntemler.",
+    "image": "/assets/equip-blue-acoustic.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Podcast kaydında yankı ve gürültü nasıl azalır?"
+  },
+  {
+    "path": "/blog/studyo-isik-kurulumu/",
+    "title": "Stüdyo ışığı nasıl kurulur? Video çekim rehberi | Stüdyo Kartal",
+    "description": "Video çekiminde ana ışık, dolgu, kenar ışığı, renk sıcaklığı ve parlamaları kontrol ederek doğal ve dengeli bir kadraj hazırlayın.",
+    "image": "/assets/equip-blue-light.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Stüdyo ışığı nasıl kurulur? Video çekim rehberi"
+  },
+  {
+    "path": "/blog/studyo-kiralama-fiyatlari-nasil-hesaplanir/",
+    "title": "Stüdyo kiralama fiyatları nasıl hesaplanır? | Stüdyo Kartal",
+    "description": "Saatlik stüdyo ücretinde süre, kamera sayısı, ses ve ışık paketi, teknik destek ve kurgu gibi kalemleri karşılaştırarak bütçenizi planlayın.",
+    "image": "/assets/equip-blue-camera.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "Stüdyo kiralama fiyatları nasıl hesaplanır?"
+  },
+  {
+    "path": "/blog/yatay-video-dikey-kisa-icerik/",
+    "title": "YouTube videosundan Shorts nasıl hazırlanır? | Stüdyo Kartal",
+    "description": "Yatay YouTube çekiminden Shorts ve Reels üretmek için dikey kadrajı, klip seçimini, altyazıyı ve ayrı çekim gerektiren sahneleri planlayın.",
+    "image": "/assets/studio-blue.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "YouTube videosundan Shorts nasıl hazırlanır?"
+  },
+  {
+    "path": "/blog/youtube-cekim-studyosu-kiralama-rehberi/",
+    "title": "YouTube stüdyosu kiralarken nelere bakmalı? | Stüdyo Kartal",
+    "description": "Kiralık YouTube stüdyosu seçerken kamera, ses, dekor, çekim süresi ve dosya teslimini karşılaştırın. İlk çekiminiz için pratik bir plan oluşturun.",
+    "image": "/assets/studio-blue.webp",
+    "type": "article",
+    "published": "2026-12-16",
+    "headline": "YouTube stüdyosu kiralarken nelere bakmalı?"
+  },
+  {
+    "path": "/blog/",
+    "title": "Çekim ve Stüdyo Rehberi | Stüdyo Kartal Blog",
+    "description": "YouTube ve podcast çekimi, yeşil ekran, stüdyo kiralama, kamera, ses ve ışık kurulumu için 10 pratik rehber. Çekim planınızı hazırlayın.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Çekim ve stüdyo rehberi"
+  },
+  {
+    "path": "/iletisim/",
+    "title": "Kartal Stüdyo İletişim ve Çekim Talebi | Stüdyo Kartal",
+    "description": "Kartal’da YouTube, podcast ve Green Screen stüdyosu için çekim planını oluştur. Konum, ulaşım ve rezervasyon sürecine dair bilgiler.",
+    "image": "/assets/studio-lounge.webp",
+    "headline": "Stüdyo Kartal iletişim"
+  },
+  {
+    "path": "/ekipmanlar/",
+    "title": "Kartal Stüdyo Ekipmanları | Kamera, Ses, Işık | Stüdyo Kartal",
+    "description": "Kartal YouTube ve podcast stüdyosu için kamera, mikrofon, ışık ve akustik kayıt ekipmanlarını incele. Ek ekipman ile teknik hizmet fiyatlarını karşılaştır.",
+    "image": "/assets/equip-blue-camera.webp",
+    "headline": "Çekim stüdyosu kamera, ses ve ışık ekipmanları"
+  },
+  {
+    "path": "/sss/",
+    "title": "Kiralık Stüdyo Sıkça Sorulan Sorular | Stüdyo Kartal",
+    "description": "YouTube ve podcast stüdyosu kiralama, çekim süresi, ekipmanlar, Green Screen ve rezervasyon hakkında sık sorulan sorular.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Stüdyo kiralama hakkında sık sorulanlar"
+  },
+  {
+    "path": "/",
+    "title": "Kartal Kiralık YouTube ve Podcast Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal’da kiralık YouTube, podcast ve Green Screen stüdyosu. Çekim alanlarını keşfet, ekipman ve paketini seç, rezervasyon talebini oluştur.",
+    "image": "/assets/reference-hero.webp",
+    "headline": "Fikrini yayına taşı"
+  },
+  {
+    "path": "/404.html",
+    "title": "Sayfa Bulunamadı | Stüdyo Kartal",
+    "description": "Aradığın sayfa bulunamadı. Stüdyo Kartal ana sayfasına dön veya çekim alanlarını keşfet.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Bu kadrajda bir şey yok"
+  },
+  {
+    "path": "/fiyatlar/",
+    "title": "Kartal Stüdyo Kiralama Fiyatları ve Paketleri | Stüdyo Kartal",
+    "description": "Kartal’da YouTube ve podcast stüdyo kiralama fiyatlarını saatlik, yarım ve tam günlük paketlere göre karşılaştır. Ek ekipman ile çekim ücretini hesapla.",
+    "image": "/assets/studio-podcast.webp",
+    "headline": "Kartal stüdyo kiralama fiyatları ve paketleri"
+  },
+  {
+    "path": "/gizlilik/",
+    "title": "Kişisel Veriler ve Veri Bilgilendirmesi | Stüdyo Kartal",
+    "description": "Stüdyo Kartal çekim talebi formu için yayın öncesi veri bilgilendirme taslağı.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Veri bilgilendirmesi"
+  },
+  {
+    "path": "/rezervasyon/",
+    "title": "Stüdyo Kiralama ve Çekim Rezervasyon Talebi | Stüdyo Kartal",
+    "description": "Kartal YouTube, podcast, green screen ve kurumsal video stüdyosu için çekim tarihini, paketini ve ekipmanlarını seçerek rezervasyon talebi oluştur.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Stüdyo rezervasyonu"
+  },
+  {
+    "path": "/istanbul-anadolu-yakasi-studyosu/",
+    "title": "Anadolu Yakası Video ve Podcast Stüdyosu | Stüdyo Kartal",
+    "description": "İstanbul Anadolu Yakası’nda Kartal bölgesinde video, YouTube ve podcast stüdyosu araştıran ekipler için çekim, ekipman ve ulaşım planlama rehberi.",
+    "image": "/assets/studio-lounge.webp",
+    "type": "service",
+    "headline": "Anadolu Yakası Çekim Stüdyosu"
+  },
+  {
+    "path": "/studyo-hizmetleri/",
+    "title": "Kartal Çekim Stüdyosu Hizmetleri | Stüdyo Kartal",
+    "description": "Kartal YouTube, podcast, green screen, röportaj ve kurumsal video stüdyolarını karşılaştır. Çekim türüne uygun ekipman ve paketi seç.",
+    "image": "/assets/studio-blue.webp",
+    "headline": "Kartal Stüdyo Hizmetleri"
+  },
+  {
+    "path": "/green-screen-studyosu/",
+    "title": "Kartal Green Screen Stüdyosu Kiralama | Stüdyo Kartal",
+    "description": "Kartal green screen stüdyosu: yeşil fon, chroma key, eğitim ve sanal arka plan çekimleri için kamera ve ışık planını incele.",
+    "image": "/assets/studio-green.webp",
+    "type": "service",
+    "headline": "Kartal Green Screen Stüdyosu"
+  },
+  {
+    "path": "/kiralik-cekim-studyosu/",
+    "title": "Kartal Saatlik ve Günlük Çekim Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal kiralık çekim stüdyosu: saatlik, yarım gün ve günlük çekim planı, ekipman seçimleri ve stüdyo kiralama fiyatlarını karşılaştır.",
+    "image": "/assets/studio-blue.webp",
+    "type": "service",
+    "headline": "Kartal Kiralık Çekim Stüdyosu"
+  },
+  {
+    "path": "/kurumsal-video/",
+    "title": "Kartal Kurumsal Video Çekim Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal kurumsal video stüdyosu: marka tanıtımı, ekip eğitimleri, yönetici konuşmaları ve uzman röportajları için çekim planını oluştur.",
+    "image": "/assets/studio-lounge.webp",
+    "type": "service",
+    "headline": "Kartal Kurumsal Video Stüdyosu"
+  },
+  {
+    "path": "/podcast-studyosu/",
+    "title": "Kartal Podcast ve Video Podcast Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal podcast stüdyosu kiralama: tek kişilik kayıt, konuklu sohbet ve video podcast için mikrofon, kamera ve paket seçeneklerini incele.",
+    "image": "/assets/studio-podcast.webp",
+    "type": "service",
+    "headline": "Kartal Podcast Stüdyosu"
+  },
+  {
+    "path": "/roportaj-studyosu/",
+    "title": "Kartal Kiralık Röportaj Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal’da video röportajı çekmek için konuk düzeni, mikrofon, kamera açıları ve ışık seçeneklerini planla. Stüdyo kiralama paketlerini keşfet.",
+    "image": "/assets/studio-podcast.webp",
+    "type": "service",
+    "headline": "Kartal Röportaj Stüdyosu"
+  },
+  {
+    "path": "/youtube-studyosu/",
+    "title": "Kartal Kiralık YouTube Stüdyosu | Stüdyo Kartal",
+    "description": "Kartal’da YouTube video çekimin için stüdyo, kamera, mikrofon ve ışık seçeneklerini keşfet. Saatlik kiralama ve çekim planı oluştur.",
+    "image": "/assets/studio-blue.webp",
+    "type": "service",
+    "headline": "Kartal YouTube Çekim Stüdyosu"
+  },
+  {
+    "path": "/studyo-turu/",
+    "title": "360° Sanal Stüdyo Turu | Stüdyo Kartal",
+    "description": "Kartal’da video ve podcast stüdyosu tasarımını 360° sanal turla keşfet. Görüş açısını kendin belirle, çekim alanlarını incele ve rezervasyonunu planla.",
+    "image": "/assets/tour-preview.webp",
+    "headline": "Stüdyoyu 360° keşfet"
+  }
+]
